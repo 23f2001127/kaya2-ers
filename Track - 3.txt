@@ -1,0 +1,71 @@
+🧩 Track 03: Vertical Agents (Amber sub-agents)
+
+Some procurement jobs are hard enough to deserve a specialist. Comparing bids that each cover something different. Checking a supplier’s documents against the spec. Deciding whether a vendor is safe to trust with a critical job. Done by hand, these take days and still miss things.
+
+How this differs from Track 01: Track 01 builds the generalist that runs long-horizon work. This track builds the specialists it calls on. Amber doesn’t need every specialist on every job, but when it calls one, that specialist has to be world class. Depth here, breadth there.
+
+Your challenge: build a suite of specialist agents that procurement teams would actually use. Aim for a suite that’s as complete as you can make it, with every specialist in it built deep enough to be world class at its job. The specialists should work together as one product, with each agent’s output feeding the next. Think about what a procurement team would pay for, not just what makes a good demo.
+
+The specialists below are a starting point. Cover as many as you can, combine them however makes sense, and add specialists we haven’t listed. Open to everyone: any team can build any specialist.
+
+Specialists you could build
+
+Bid leveling. Bids for the same package rarely cover the same things. A leveling agent lines them up on a common scope, catches hidden exclusions and conditions, and recommends an award with reasons an estimator would trust.
+Schedule and delivery risk. Warning signs of late equipment are spread across the schedule and purchase orders. A risk agent finds the items that will really hold up the project, ranks them, and suggests what to do.
+Spec and submittal compliance. Checking supplier documents against the spec line by line is tedious, and misses cause rework. A compliance agent marks what complies, deviates or is missing, citing both documents.
+Product discovery. When a specified product is late or unavailable, teams need true equivalents fast. A discovery agent finds alternatives from other manufacturers and explains why each one matches or falls short.
+Lead time prediction. Major equipment can take weeks or over a year to arrive. A prediction agent estimates realistic delivery ranges and explains what drives them.
+Vendor and subcontractor discovery. Finding new suppliers often depends on someone’s contact list. A discovery agent widens the pool using public information, ranking real companies with sources.
+Vendor pre-qualification. Before inviting a vendor to bid, teams check licensing, safety, finances and legal history. A pre-qualification agent builds an evidence-backed scorecard with a pass, flag or fail.
+Private deployment. Many data center owners and government projects can’t send project data to a public cloud. Run your agents entirely inside a private environment, such as your own private cloud, a local server or a GPU workstation, using open-weight models served locally, so no data, prompts or outputs leave it. Show that they work fully offline, stay close in accuracy to the cloud version, respond quickly, and deploy with one command. Kaya doesn’t provide hardware or cloud credits, so use whatever setup you have and tell us what it is.
+What every specialist must do
+
+Amber has to be able to rely on your specialists without a person checking every answer. So each one should:
+
+Be callable by another agent, for example as an MCP server or an API, and work on its own so Amber can use exactly the expertise a step needs.
+Take structured input and return structured output, not only free text.
+Show its sources for every answer: the document, page, row or website it came from.
+Give a confidence score, and hand the decision to a person when it isn’t sure instead of guessing.
+Never make things up. Invented vendors, products, model numbers or sources count heavily against you.
+Contain no built-in answers. It should work on new inputs it has never seen.
+Be easy to run, with a README and simple setup, and state which models it uses with a rough cost and response time per run.
+Use shared data formats across your suite so one specialist’s output can feed another’s input cleanly.
+Data
+
+Use public sources and sample data you create yourselves, and cite where everything came from. Don’t use confidential client data. Explain how you built any dataset you rely on.
+
+What we’re looking for
+
+Specialists that get the answer right on problems they haven’t seen, with every finding traced to its source
+A suite that covers as much of the procurement workflow as possible, without trading away depth: every specialist should be strong enough to rely on
+Agents that hand off cleanly and add up to more than the sum of their parts
+Something a procurement manager would use tomorrow
+ 
+
+What Every Entry Must Do
+Every entry, in every track, has to be something Amber could rely on. Judges look for this in both rounds.
+
+Return structured output (for example JSON), not only free text, so another agent can use it
+Be callable by another agent: run as an MCP server, so Amber can connect to it directly
+Show its sources for every answer: the document, page, row, photo, recording or website it came from
+Give a confidence score with each answer, and hand off to a human when it isn't sure instead of guessing
+Never make things up. Invented vendors, products, model numbers or sources are heavily penalized
+Be easy to run, with a README and simple setup steps
+Name the AI models used, with a rough cost and response time per run
+Go Deeper Than an API Call
+The winning teams won't just wrap a chatbot around a prompt. The models are already the smartest in the room. What wins is how well you drive them:
+
+Long-running plans and memory: agents that keep track across days, recover from failures and pick up after a restart
+Tool use: agents that act through real tool interfaces, with every step logged
+Multimodal understanding: speech, photos and video from the job site, turned into structured records
+Document understanding: reading specs, drawings, bids, schedules and data sheets, beyond basic OCR
+Forecasting: honest ranges, not single guesses, for lead times and arrival times
+Linking records: matching the same item across systems that were never designed to talk to each other
+Tip: read recent research papers and explore open-source models. The biggest advantage often comes from a technique nobody else thought to apply.
+
+What to Submit (end of Round 1, by Sunday, December 6, 2026)
+Your track and challenge (for Track 02, the problem your team chose), and your division (Student or Professional)
+Code repository link, with a README explaining setup and how to run the agent
+Demo video of up to 5 minutes showing the agent solving a realistic example from start to finish
+Pitch deck of 8 to 10 slides
+Names and affiliations (college or company) of all team members

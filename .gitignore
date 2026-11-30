@@ -1,0 +1,39 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*service_account*.json
+*credentials*.json
+
+# Private notes (not part of the project)
+kaya-conversation.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / web
+node_modules/
+web/dist/
+
+# Generated data and runtime state
+data/worlds/
+data/runs/
+*.sqlite
+*.sqlite3
+*.db
+reports/tmp/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
