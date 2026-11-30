@@ -122,10 +122,16 @@ def _rationale(a: Action, days: float, gain_ci: tuple[float, float], gain: float
             f"{n_oos:,} fresh scenarios. Source: {a.source.ref}{loc}.")
 
 
+def planner_cfg(overrides=None):
+    """Planner settings, optionally overridden per call (e.g. the replayer's faster profile)."""
+    cfg = get_settings().planner
+    return cfg.model_copy(update=dict(overrides)) if overrides else cfg
+
+
 # ----------------------------------------------------------------------------------------------- recovery
 def optimize(project: Project, beliefs, activities, candidates: Sequence[Action], budget: float | None,
-             committed: Sequence[Action], s: S4.SimSettings, seed: int):
-    cfg = get_settings().planner
+             committed: Sequence[Action], s: S4.SimSettings, seed: int, overrides=None):
+    cfg = planner_cfg(overrides)
     ev_g = _evaluator(project, beliefs, activities, cfg.greedy_scenarios, derive_seed(seed, "greedy"), s)
     gr = greedy(ev_g, candidates, budget, fixed=committed)
     # MILP per structural variant (none + the best standalone structural actions)
@@ -160,8 +166,9 @@ def optimize(project: Project, beliefs, activities, candidates: Sequence[Action]
 def recommend_recovery(project: Project, beliefs: Sequence[ItemBelief], activities: Sequence[Activity],
                        catalog: Sequence[Action], budget: float | None = None, *, items: Sequence[Item] | None = None,
                        committed: Sequence[Action] = (), settings=None, seed: int = 0, forecaster=None,
-                       reliability=None, repo: Repo | None = None) -> Envelope[RecoveryPlan]:
-    cfg = get_settings().planner
+                       reliability=None, repo: Repo | None = None, planner_overrides=None
+                       ) -> Envelope[RecoveryPlan]:
+    cfg = planner_cfg(planner_overrides)
     s = replace(S4.SimSettings.from_any(settings), shapley=False, seed=seed)
     budget = project.recovery_budget if budget is None else budget
     validate_catalog(catalog, [a.action_id for a in committed if a.action_id in {c.action_id for c in catalog}])
@@ -169,7 +176,7 @@ def recommend_recovery(project: Project, beliefs: Sequence[ItemBelief], activiti
     done = {a.action_id for a in committed}
     candidates = [a for a in cat if a.kind != "CHASE" and a.action_id not in done]
     gr, milp_plan, milp_res, statuses, _ = optimize(project, beliefs, activities, candidates, budget, committed, s,
-                                                    seed)
+                                                    seed, planner_overrides)
     # out-of-sample comparison on fresh scenarios (avoids the optimizer's curse)
     ev_o = _evaluator(project, beliefs, activities, cfg.oos_scenarios, derive_seed(seed, "oos"), s)
     fixed = list(committed)
@@ -268,8 +275,8 @@ def recommend_recovery(project: Project, beliefs: Sequence[ItemBelief], activiti
 def plan_chases(project: Project, beliefs: Sequence[ItemBelief], activities: Sequence[Activity],
                 catalog: Sequence[Action], call_budget: int | None = None, *, items: Sequence[Item] | None = None,
                 reliability=None, committed: Sequence[Action] = (), settings=None, seed: int = 0,
-                forecaster=None, call_cost: float = 0.0) -> Envelope[list[ChaseItem]]:
-    cfg = get_settings().planner
+                forecaster=None, call_cost: float = 0.0, planner_overrides=None) -> Envelope[list[ChaseItem]]:
+    cfg = planner_cfg(planner_overrides)
     call_budget = cfg.call_budget_per_day if call_budget is None else call_budget
     s = replace(S4.SimSettings.from_any(settings), shapley=False, seed=seed)
     cat, notes = prepare_alt_sources(catalog, items, project.as_of, forecaster, reliability, seed)
@@ -281,8 +288,9 @@ def plan_chases(project: Project, beliefs: Sequence[ItemBelief], activities: Seq
     C = cost_matrix(ev, menu, committed)
     keys = [tuple(sorted(a.action_id for a in m)) for m in menu]
     # candidate items: top risk owners plus items with an open action
-    attr = S4.attribute_risk(project, beliefs, activities, replace(s, shapley_scenarios=1000,
-                                                                   shapley_permutations=60), items=items).result
+    attr = S4.attribute_risk(project, beliefs, activities, replace(s, shapley_scenarios=min(1000, s.shapley_scenarios),
+                                                                   shapley_permutations=min(60, s.shapley_permutations)),
+                             items=items, committed=committed).result
     top = [r.item_id for r in attr if r.shapley_cost > 0][: cfg.evoi_top_items]
     with_action = sorted({a.item_id for a in candidates if a.item_id})
     vendor_of = {it.item_id: it.vendor_id for it in items or []}

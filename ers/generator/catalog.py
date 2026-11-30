@@ -53,6 +53,8 @@ def make_catalog(items, vendors: list[VendorT], truth: DurationTruth, as_of: dat
     # EXPEDITE: fabrication still running well past as_of
     fab_open = [it for it in items if it.awarded and it.actual[Stage.FABRICATION] > as_of + timedelta(days=30)]
     rng.shuffle(fab_open)
+    # the GC always asks the main-transformer vendor for an expedite quote; other offers are a random subset
+    fab_open.sort(key=lambda x: x.order.category != Cat.POWER_TRANSFORMER)
     for it in sorted(fab_open[:8], key=lambda x: x.tag):
         v = vmap[it.order.vendor_id]
         fab_med = float(np.exp(truth.log_median(it.order, Stage.FABRICATION, v)))
@@ -139,19 +141,20 @@ def make_catalog(items, vendors: list[VendorT], truth: DurationTruth, as_of: dat
                               effect={"edge_changes": changes}, reversible=True, source=src(did, q),
                               exclusive_group=f"{h}:RESEQUENCE", description=f"Resequence busway in {h}"))
 
-    # TEMP_POWER: rented generation lets L3/L4 run before the campus substation is energized
-    for h in halls[:2]:
-        daily = float(round(rng.uniform(15e3, 40e3), -3))
-        mob = float(round(rng.uniform(50e3, 150e3), -3))
-        sent = (f"Temporary generator power for {h} start-up can be mobilized for {format_money(mob)} plus "
-                f"{format_money(daily)} per day, for up to 60 days.")
-        did, q = od.add(f"Temp Power Rentals {SYNTH}", "rentals@temp-power.example", f"Temporary power for {h}", sent,
-                        day)
-        actions.append(Action(action_id=f"act_temp_{h}", kind="TEMP_POWER", item_id=None, stage=None, cost=mob,
-                              effect={"bypass_node": "com_Campus_substation", "activity": f"com_{h}_L3",
-                                      "reattach_to": f"com_{h}_L5", "daily_cost": daily, "max_days": 60},
-                              reversible=True, source=src(did, q), exclusive_group=f"{h}:TEMP_POWER",
-                              description=f"Temporary power for {h} commissioning"))
+    # TEMP_POWER: rented generation lets every hall run L3/L4 before the campus substation is energized
+    # (energization needs all halls, so a partial offer could never pay off)
+    daily = float(round(rng.uniform(12e3, 25e3) * len(halls), -3))
+    mob = float(round(rng.uniform(50e3, 150e3) * len(halls), -3))
+    sent = (f"Temporary generator power for start-up of {', '.join(halls)} can be mobilized for {format_money(mob)} "
+            f"plus {format_money(daily)} per day, for up to 60 days.")
+    did, q = od.add(f"Temp Power Rentals {SYNTH}", "rentals@temp-power.example", "Temporary power for commissioning",
+                    sent, day)
+    actions.append(Action(action_id="act_temp_campus", kind="TEMP_POWER", item_id=None, stage=None, cost=mob,
+                          effect={"bypass_node": "com_Campus_substation",
+                                  "activities": [f"com_{h}_L3" for h in halls],
+                                  "reattach": [f"com_{h}_L5" for h in halls], "daily_cost": daily, "max_days": 60},
+                          reversible=True, source=src(did, q), exclusive_group="campus:TEMP_POWER",
+                          description="Temporary power for commissioning of all halls"))
 
     # BIDS for the unawarded package
     pkg_items = [it for it in items if not it.awarded]

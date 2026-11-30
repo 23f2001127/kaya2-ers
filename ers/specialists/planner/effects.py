@@ -60,6 +60,13 @@ def _act_id(a: str) -> str:
     return ENERGIZATION if a == ENERGIZATION_ACTIVITY else a
 
 
+def temp_targets(e: dict) -> tuple[list[str], list[str]]:
+    """(bypassed activities, activities that wait for the bypassed node instead): scalar or list form."""
+    acts = list(e.get("activities") or ([e["activity"]] if e.get("activity") else []))
+    reat = list(e.get("reattach") or ([e["reattach_to"]] if e.get("reattach_to") else []))
+    return acts, reat
+
+
 def alt_dist(effect: dict) -> Dist | None:
     ch = effect.get("alt_chain")
     if ch is None:
@@ -86,14 +93,18 @@ def structural_graph(g: Graph, actions: Sequence[Action]) -> tuple[Graph, list[s
                 if "add_pred" in ch and ch["add_pred"] in by_id:
                     nd.preds.append((ch["add_pred"], float(ch.get("lag", 0.0))))
         elif a.kind == "TEMP_POWER":
-            act, byp = by_id.get(_act_id(e["activity"])), e["bypass_node"]
-            if act is None or byp not in by_id:
+            byp = e["bypass_node"]
+            acts_, reat = temp_targets(e)
+            if byp not in by_id or not all(_act_id(x) in by_id for x in acts_):
                 notes.append(f"{a.action_id}: unknown activity or bypass node")
                 continue
-            act.preds = [(p, lag) for p, lag in act.preds if p != byp]
-            act.preds.append((byp, -float(e.get("max_days", 0.0))))   # temp power covers at most max_days
-            if e.get("reattach_to") and _act_id(e["reattach_to"]) in by_id:
-                by_id[_act_id(e["reattach_to"])].preds.append((byp, 0.0))
+            for x in acts_:
+                act = by_id[_act_id(x)]
+                act.preds = [(p, lag) for p, lag in act.preds if p != byp]
+                act.preds.append((byp, -float(e.get("max_days", 0.0))))   # temp power covers at most max_days
+            for x in reat:
+                if _act_id(x) in by_id:
+                    by_id[_act_id(x)].preds.append((byp, 0.0))
         elif a.kind == "ALT_SOURCE":
             nid = item_node_id(a.item_id, "ON_SITE")
             nd = by_id.get(nid)
@@ -165,13 +176,15 @@ def apply_actions(g: Graph, D: np.ndarray, actions: Sequence[Action], seed: int,
                 D2[:, jo] = D2[:, jo] - np.maximum(0.0, ds - float(e["shipping_days"]))
             touched.add(jo)
         elif a.kind == "TEMP_POWER":
-            ja, jb = g2.index.get(_act_id(e["activity"])), g2.index.get(e["bypass_node"])
-            if ja is None or jb is None:
+            ja = [g2.index.get(_act_id(x)) for x in temp_targets(e)[0]]
+            jb = g2.index.get(e["bypass_node"])
+            if jb is None or any(j is None for j in ja):
                 continue
             daily, cap = float(e.get("daily_cost", 0.0)), float(e.get("max_days", 0.0))
 
             def temp_cost(F, ja=ja, jb=jb, daily=daily, cap=cap, D2=D2):
-                start = F[:, ja] - D2[:, ja]
+                # rental runs from the first bypassed start-up until the substation is energized
+                start = np.min(np.stack([F[:, j] - D2[:, j] for j in ja]), axis=0)
                 return daily * np.clip(F[:, jb].astype(np.float64) - start, 0.0, cap)
 
             costs.append(temp_cost)
