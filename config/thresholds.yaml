@@ -1,0 +1,14 @@
+# Confidence below these → needs_human (MD §8.2). Never hard-code these in code.
+extractor: 0.6
+forecaster: 0.5
+reliability: 0.5
+simulator: 0.5
+planner_close_call: 0.65
+award: 0.7
+# Specialist-specific hand-off rules
+extractor_link_min_top1: 0.6
+extractor_link_min_margin: 0.15
+reliability_disagreement_flag_z: 2.0
+reliability_disagreement_human_z: 3.0
+simulator_top_k_low_conf: 5
+simulator_belief_min_conf: 0.5

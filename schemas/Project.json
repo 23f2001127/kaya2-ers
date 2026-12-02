@@ -1,0 +1,66 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "currency": {
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "delay_cost_per_day": {
+      "exclusiveMinimum": 0,
+      "title": "Delay Cost Per Day",
+      "type": "number"
+    },
+    "energization_scope": {
+      "title": "Energization Scope",
+      "type": "string"
+    },
+    "halls": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Halls",
+      "type": "array"
+    },
+    "is_synthetic": {
+      "default": true,
+      "title": "Is Synthetic",
+      "type": "boolean"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "recovery_budget": {
+      "minimum": 0,
+      "title": "Recovery Budget",
+      "type": "number"
+    },
+    "target_energization": {
+      "format": "date",
+      "title": "Target Energization",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "name",
+    "as_of",
+    "target_energization",
+    "delay_cost_per_day",
+    "recovery_budget",
+    "halls",
+    "energization_scope"
+  ],
+  "title": "Project",
+  "type": "object"
+}

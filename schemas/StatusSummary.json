@@ -1,0 +1,91 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "committed_actions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Committed Actions",
+      "type": "array"
+    },
+    "expected_delay_cost": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expected Delay Cost"
+    },
+    "last_event_ts": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Event Ts"
+    },
+    "last_run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Last Run Id"
+    },
+    "open_review_tasks": {
+      "default": 0,
+      "title": "Open Review Tasks",
+      "type": "integer"
+    },
+    "p_on_time": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "P On Time"
+    },
+    "pending_approvals": {
+      "default": 0,
+      "title": "Pending Approvals",
+      "type": "integer"
+    },
+    "processed_events": {
+      "default": 0,
+      "title": "Processed Events",
+      "type": "integer"
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id",
+    "as_of"
+  ],
+  "title": "StatusSummary",
+  "type": "object"
+}

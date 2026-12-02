@@ -1,0 +1,151 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "SUBMITTAL_PREP",
+        "SUBMITTAL_REVIEW",
+        "RELEASE",
+        "FABRICATION",
+        "FAT",
+        "SHIPPING",
+        "ON_SITE"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evoi": {
+      "title": "Evoi",
+      "type": "number"
+    },
+    "evoi_ci95": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Evoi Ci95",
+      "type": "array"
+    },
+    "item_id": {
+      "title": "Item Id",
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "question": {
+      "title": "Question",
+      "type": "string"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "vendor_id": {
+      "title": "Vendor Id",
+      "type": "string"
+    },
+    "why": {
+      "title": "Why",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provenance",
+    "vendor_id",
+    "item_id",
+    "question",
+    "evoi",
+    "evoi_ci95",
+    "why"
+  ],
+  "title": "ChaseItem",
+  "type": "object"
+}

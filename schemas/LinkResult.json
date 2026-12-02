@@ -1,0 +1,45 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "candidates": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "title": "Candidates",
+      "type": "array"
+    },
+    "link_confidence": {
+      "default": 0.0,
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Link Confidence",
+      "type": "number"
+    },
+    "method": {
+      "items": {
+        "enum": [
+          "EXACT_TAG",
+          "PO_LINE",
+          "FUZZY_DESCRIPTION",
+          "VENDOR_CONTEXT",
+          "THREAD_CONTEXT"
+        ],
+        "type": "string"
+      },
+      "title": "Method",
+      "type": "array"
+    }
+  },
+  "title": "LinkResult",
+  "type": "object"
+}

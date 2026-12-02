@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "Stage": {
+      "enum": [
+        "SUBMITTAL_PREP",
+        "SUBMITTAL_REVIEW",
+        "RELEASE",
+        "FABRICATION",
+        "FAT",
+        "SHIPPING",
+        "ON_SITE"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "actual_finish": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Finish"
+    },
+    "actual_start": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Actual Start"
+    },
+    "planned_finish": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Planned Finish"
+    },
+    "stage": {
+      "$ref": "#/$defs/Stage"
+    },
+    "status": {
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "COMPLETE"
+      ],
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "stage",
+    "status"
+  ],
+  "title": "StageRecord",
+  "type": "object"
+}

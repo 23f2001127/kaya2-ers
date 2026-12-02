@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "bid_id": {
+      "title": "Bid Id",
+      "type": "string"
+    },
+    "cvar90": {
+      "title": "Cvar90",
+      "type": "number"
+    },
+    "exp_delay_cost": {
+      "title": "Exp Delay Cost",
+      "type": "number"
+    },
+    "p_best": {
+      "title": "P Best",
+      "type": "number"
+    },
+    "p_on_time": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "P On Time"
+    },
+    "price": {
+      "title": "Price",
+      "type": "number"
+    },
+    "trc": {
+      "title": "Trc",
+      "type": "number"
+    },
+    "vendor_id": {
+      "title": "Vendor Id",
+      "type": "string"
+    },
+    "vendor_label": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Vendor Label"
+    }
+  },
+  "required": [
+    "bid_id",
+    "vendor_id",
+    "price",
+    "exp_delay_cost",
+    "cvar90",
+    "trc",
+    "p_best"
+  ],
+  "title": "AwardRanking",
+  "type": "object"
+}

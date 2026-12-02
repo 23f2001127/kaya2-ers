@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "EquipmentCategory": {
+      "enum": [
+        "MV_SWITCHGEAR",
+        "LV_SWITCHBOARD",
+        "POWER_TRANSFORMER",
+        "UNIT_SUB_TRANSFORMER",
+        "GENERATOR",
+        "UPS",
+        "CHILLER",
+        "BUSWAY",
+        "PDU"
+      ],
+      "title": "EquipmentCategory",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "categories": {
+      "items": {
+        "$ref": "#/$defs/EquipmentCategory"
+      },
+      "title": "Categories",
+      "type": "array"
+    },
+    "display_name": {
+      "title": "Display Name",
+      "type": "string"
+    },
+    "factories": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Factories",
+      "type": "array"
+    },
+    "is_synthetic": {
+      "default": true,
+      "title": "Is Synthetic",
+      "type": "boolean"
+    },
+    "vendor_id": {
+      "title": "Vendor Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "vendor_id",
+    "display_name",
+    "categories",
+    "factories"
+  ],
+  "title": "Vendor",
+  "type": "object"
+}

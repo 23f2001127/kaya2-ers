@@ -1,0 +1,461 @@
+{
+  "$defs": {
+    "Confidence": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "components": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Components",
+          "type": "object"
+        },
+        "score": {
+          "description": "probability this answer is decision-grade",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "score",
+        "basis"
+      ],
+      "title": "Confidence",
+      "type": "object"
+    },
+    "LinkResult": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "link_confidence": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Link Confidence",
+          "type": "number"
+        },
+        "method": {
+          "items": {
+            "enum": [
+              "EXACT_TAG",
+              "PO_LINE",
+              "FUZZY_DESCRIPTION",
+              "VENDOR_CONTEXT",
+              "THREAD_CONTEXT"
+            ],
+            "type": "string"
+          },
+          "title": "Method",
+          "type": "array"
+        }
+      },
+      "title": "LinkResult",
+      "type": "object"
+    },
+    "PromiseEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "$ref": "#/$defs/Confidence"
+        },
+        "date_resolution": {
+          "enum": [
+            "EXPLICIT",
+            "RELATIVE_RESOLVED",
+            "VAGUE_RESOLVED",
+            "UNRESOLVED"
+          ],
+          "title": "Date Resolution",
+          "type": "string"
+        },
+        "date_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Date Text"
+        },
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "event_type": {
+          "default": "PROMISE",
+          "enum": [
+            "PROMISE",
+            "STATUS"
+          ],
+          "title": "Event Type",
+          "type": "string"
+        },
+        "flags": {
+          "items": {
+            "enum": [
+              "AMBIGUOUS_DATE",
+              "AMBIGUOUS_LINK",
+              "CONFLICT",
+              "CONDITIONAL",
+              "RETRACTION"
+            ],
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "horizon_days": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Horizon Days"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Item Id"
+        },
+        "link": {
+          "$ref": "#/$defs/LinkResult"
+        },
+        "promised_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Promised Date"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "quote_span": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Quote Span",
+          "type": "array"
+        },
+        "raw_quote": {
+          "minLength": 1,
+          "title": "Raw Quote",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        },
+        "stated_at": {
+          "format": "date",
+          "title": "Stated At",
+          "type": "string"
+        },
+        "vendor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Vendor Id"
+        }
+      },
+      "required": [
+        "provenance",
+        "event_id",
+        "doc_id",
+        "item_id",
+        "vendor_id",
+        "stage",
+        "promised_date",
+        "stated_at",
+        "horizon_days",
+        "date_resolution",
+        "raw_quote",
+        "quote_span",
+        "link",
+        "confidence"
+      ],
+      "title": "PromiseEvent",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RejectedExtraction": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "doc_id": {
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "raw_quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Quote"
+        },
+        "reason": {
+          "enum": [
+            "REJECTED_UNVERIFIED_QUOTE",
+            "REJECTED_BAD_DATE",
+            "REJECTED_PAST_COMMITMENT",
+            "EXTRACTION_FAILED",
+            "REFUSAL"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "doc_id",
+        "reason",
+        "detail"
+      ],
+      "title": "RejectedExtraction",
+      "type": "object"
+    },
+    "ReviewTask": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "AMBIGUOUS_LINK",
+            "AMBIGUOUS_DATE",
+            "CONFLICT",
+            "LOW_CONFIDENCE",
+            "EXTRACTION_FAILED",
+            "FORECAST_OOD",
+            "PROMISE_DISAGREEMENT",
+            "APPROVAL",
+            "CLOSE_CALL",
+            "AWARD_REVIEW",
+            "OTHER"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "specialist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specialist"
+        },
+        "status": {
+          "default": "OPEN",
+          "enum": [
+            "OPEN",
+            "RESOLVED",
+            "DISMISSED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "kind",
+        "reason",
+        "created_at"
+      ],
+      "title": "ReviewTask",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "SUBMITTAL_PREP",
+        "SUBMITTAL_REVIEW",
+        "RELEASE",
+        "FABRICATION",
+        "FAT",
+        "SHIPPING",
+        "ON_SITE"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "items": {
+        "$ref": "#/$defs/PromiseEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "rejected": {
+      "items": {
+        "$ref": "#/$defs/RejectedExtraction"
+      },
+      "title": "Rejected",
+      "type": "array"
+    },
+    "review_tasks": {
+      "items": {
+        "$ref": "#/$defs/ReviewTask"
+      },
+      "title": "Review Tasks",
+      "type": "array"
+    }
+  },
+  "title": "ExtractionResult",
+  "type": "object"
+}

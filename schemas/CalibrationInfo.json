@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "calib_set_size": {
+      "title": "Calib Set Size",
+      "type": "integer"
+    },
+    "empirical_coverage": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Empirical Coverage",
+      "type": "object"
+    },
+    "method": {
+      "enum": [
+        "none",
+        "split_conformal",
+        "mondrian_conformal",
+        "variance_recalibration"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "nominal_levels": {
+      "items": {
+        "type": "number"
+      },
+      "title": "Nominal Levels",
+      "type": "array"
+    }
+  },
+  "required": [
+    "method",
+    "nominal_levels",
+    "calib_set_size"
+  ],
+  "title": "CalibrationInfo",
+  "type": "object"
+}

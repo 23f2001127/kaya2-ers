@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "basis": {
+      "title": "Basis",
+      "type": "string"
+    },
+    "components": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Components",
+      "type": "object"
+    },
+    "score": {
+      "description": "probability this answer is decision-grade",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Score",
+      "type": "number"
+    }
+  },
+  "required": [
+    "score",
+    "basis"
+  ],
+  "title": "Confidence",
+  "type": "object"
+}

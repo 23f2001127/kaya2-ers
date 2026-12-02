@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "detail": {
+      "title": "Detail",
+      "type": "string"
+    },
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "raw_quote": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raw Quote"
+    },
+    "reason": {
+      "enum": [
+        "REJECTED_UNVERIFIED_QUOTE",
+        "REJECTED_BAD_DATE",
+        "REJECTED_PAST_COMMITMENT",
+        "EXTRACTION_FAILED",
+        "REFUSAL"
+      ],
+      "title": "Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "doc_id",
+    "reason",
+    "detail"
+  ],
+  "title": "RejectedExtraction",
+  "type": "object"
+}

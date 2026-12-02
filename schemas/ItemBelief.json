@@ -1,0 +1,393 @@
+{
+  "$defs": {
+    "CalibrationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "calib_set_size": {
+          "title": "Calib Set Size",
+          "type": "integer"
+        },
+        "empirical_coverage": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Empirical Coverage",
+          "type": "object"
+        },
+        "method": {
+          "enum": [
+            "none",
+            "split_conformal",
+            "mondrian_conformal",
+            "variance_recalibration"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "nominal_levels": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Nominal Levels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "method",
+        "nominal_levels",
+        "calib_set_size"
+      ],
+      "title": "CalibrationInfo",
+      "type": "object"
+    },
+    "DateDistribution": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "format": "date",
+          "title": "Anchor",
+          "type": "string"
+        },
+        "offset": {
+          "$ref": "#/$defs/DurationDistribution"
+        }
+      },
+      "required": [
+        "anchor",
+        "offset"
+      ],
+      "title": "DateDistribution",
+      "type": "object"
+    },
+    "DurationDistribution": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalibrationInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "family": {
+          "enum": [
+            "point",
+            "lognormal",
+            "shifted_lognormal",
+            "student_t",
+            "quantile_table"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "lower_bound": {
+          "default": 0.0,
+          "title": "Lower Bound",
+          "type": "number"
+        },
+        "mean": {
+          "title": "Mean",
+          "type": "number"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "quantiles": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Quantiles",
+          "type": "object"
+        },
+        "std": {
+          "minimum": 0.0,
+          "title": "Std",
+          "type": "number"
+        },
+        "unit": {
+          "const": "days",
+          "default": "days",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "family",
+        "quantiles",
+        "mean",
+        "std"
+      ],
+      "title": "DurationDistribution",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "SUBMITTAL_PREP",
+        "SUBMITTAL_REVIEW",
+        "RELEASE",
+        "FABRICATION",
+        "FAT",
+        "SHIPPING",
+        "ON_SITE"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "StageBelief": {
+      "additionalProperties": false,
+      "properties": {
+        "disagreement_z": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disagreement Z"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DurationDistribution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "finish_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DateDistribution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sources": {
+          "items": {
+            "enum": [
+              "ACTUAL",
+              "FORECASTER",
+              "RELIABILITY",
+              "FUSED",
+              "INPUT"
+            ],
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        }
+      },
+      "required": [
+        "stage",
+        "sources"
+      ],
+      "title": "StageBelief",
+      "type": "object"
+    },
+    "StageRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "actual_finish": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual Finish"
+        },
+        "actual_start": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actual Start"
+        },
+        "planned_finish": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planned Finish"
+        },
+        "stage": {
+          "$ref": "#/$defs/Stage"
+        },
+        "status": {
+          "enum": [
+            "NOT_STARTED",
+            "IN_PROGRESS",
+            "COMPLETE"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "stage",
+        "status"
+      ],
+      "title": "StageRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "completed": {
+      "items": {
+        "$ref": "#/$defs/StageRecord"
+      },
+      "title": "Completed",
+      "type": "array"
+    },
+    "confidence": {
+      "default": 1.0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "correlation_factors": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Correlation Factors",
+      "type": "object"
+    },
+    "item_id": {
+      "title": "Item Id",
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "remaining": {
+      "items": {
+        "$ref": "#/$defs/StageBelief"
+      },
+      "title": "Remaining",
+      "type": "array"
+    }
+  },
+  "required": [
+    "provenance",
+    "item_id"
+  ],
+  "title": "ItemBelief",
+  "type": "object"
+}

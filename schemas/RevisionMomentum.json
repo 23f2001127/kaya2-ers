@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "lag1_autocorr": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lag1 Autocorr"
+    },
+    "max_consecutive_slips": {
+      "default": 0,
+      "title": "Max Consecutive Slips",
+      "type": "integer"
+    },
+    "mean_normalized_revision": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mean Normalized Revision"
+    },
+    "n_revisions": {
+      "default": 0,
+      "title": "N Revisions",
+      "type": "integer"
+    },
+    "p_slip_after_slip": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "P Slip After Slip"
+    },
+    "t_stat": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T Stat"
+    }
+  },
+  "title": "RevisionMomentum",
+  "type": "object"
+}

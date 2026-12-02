@@ -1,0 +1,253 @@
+{
+  "$defs": {
+    "ProposedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approval Id"
+        },
+        "cost": {
+          "default": 0.0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "days_gained_p50": {
+          "title": "Days Gained P50",
+          "type": "number"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "EXPEDITE",
+                "AIR_FREIGHT",
+                "ALT_SOURCE",
+                "RESEQUENCE",
+                "TEMP_POWER",
+                "CHASE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "marginal_benefit": {
+          "title": "Marginal Benefit",
+          "type": "number"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "requires_approval": {
+          "title": "Requires Approval",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "PENDING_APPROVAL",
+            "APPROVED",
+            "REJECTED",
+            "COMMITTED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "action_id",
+        "status",
+        "marginal_benefit",
+        "days_gained_p50",
+        "requires_approval",
+        "rationale"
+      ],
+      "title": "ProposedAction",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "chosen": {
+      "items": {
+        "$ref": "#/$defs/ProposedAction"
+      },
+      "title": "Chosen",
+      "type": "array"
+    },
+    "expected_cost_after": {
+      "title": "Expected Cost After",
+      "type": "number"
+    },
+    "expected_cost_before": {
+      "title": "Expected Cost Before",
+      "type": "number"
+    },
+    "greedy_action_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Greedy Action Ids",
+      "type": "array"
+    },
+    "oos_scenarios": {
+      "default": 0,
+      "title": "Oos Scenarios",
+      "type": "integer"
+    },
+    "p_beats_runner_up": {
+      "title": "P Beats Runner Up",
+      "type": "number"
+    },
+    "p_on_time_after": {
+      "title": "P On Time After",
+      "type": "number"
+    },
+    "p_on_time_before": {
+      "title": "P On Time Before",
+      "type": "number"
+    },
+    "runner_up": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Runner Up",
+      "type": "array"
+    },
+    "solver": {
+      "enum": [
+        "greedy",
+        "milp_saa",
+        "enumeration"
+      ],
+      "title": "Solver",
+      "type": "string"
+    },
+    "solver_status": {
+      "default": "optimal",
+      "title": "Solver Status",
+      "type": "string"
+    },
+    "total_cost": {
+      "default": 0.0,
+      "title": "Total Cost",
+      "type": "number"
+    }
+  },
+  "required": [
+    "expected_cost_before",
+    "expected_cost_after",
+    "p_on_time_before",
+    "p_on_time_after",
+    "p_beats_runner_up",
+    "solver"
+  ],
+  "title": "RecoveryPlan",
+  "type": "object"
+}

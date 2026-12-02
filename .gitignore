@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!web/.env.fixtures
 *.pem
 *service_account*.json
 *credentials*.json
@@ -16,6 +17,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.hypothesis/
 *.egg-info/
 dist/
 build/
@@ -23,14 +25,20 @@ build/
 # Node / web
 node_modules/
 web/dist/
+web/src/fixtures/*
+!web/src/fixtures/.gitkeep
 
 # Generated data and runtime state
-data/worlds/
-data/runs/
+/state/
+data/generated/*
+data/eval/
+!data/generated/.gitkeep
+reports/*
+!reports/final/
 *.sqlite
 *.sqlite3
 *.db
-reports/tmp/
+schemas/*.tmp
 
 # OS / editors
 .DS_Store
