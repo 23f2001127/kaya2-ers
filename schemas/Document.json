@@ -1,0 +1,84 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "doc_id": {
+      "title": "Doc Id",
+      "type": "string"
+    },
+    "is_synthetic": {
+      "default": true,
+      "title": "Is Synthetic",
+      "type": "boolean"
+    },
+    "kind": {
+      "enum": [
+        "EMAIL",
+        "CALL_TRANSCRIPT",
+        "VENDOR_LETTER",
+        "PO_TABLE",
+        "SCHEDULE_EXPORT",
+        "AUDIO"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "received_at": {
+      "format": "date-time",
+      "title": "Received At",
+      "type": "string"
+    },
+    "sender": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Sender"
+    },
+    "source_path": {
+      "title": "Source Path",
+      "type": "string"
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Subject"
+    },
+    "text": {
+      "title": "Text",
+      "type": "string"
+    },
+    "thread_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Thread Id"
+    }
+  },
+  "required": [
+    "doc_id",
+    "kind",
+    "received_at",
+    "text",
+    "source_path"
+  ],
+  "title": "Document",
+  "type": "object"
+}

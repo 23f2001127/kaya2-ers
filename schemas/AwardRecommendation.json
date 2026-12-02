@@ -1,0 +1,186 @@
+{
+  "$defs": {
+    "AwardRanking": {
+      "additionalProperties": false,
+      "properties": {
+        "bid_id": {
+          "title": "Bid Id",
+          "type": "string"
+        },
+        "cvar90": {
+          "title": "Cvar90",
+          "type": "number"
+        },
+        "exp_delay_cost": {
+          "title": "Exp Delay Cost",
+          "type": "number"
+        },
+        "p_best": {
+          "title": "P Best",
+          "type": "number"
+        },
+        "p_on_time": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P On Time"
+        },
+        "price": {
+          "title": "Price",
+          "type": "number"
+        },
+        "trc": {
+          "title": "Trc",
+          "type": "number"
+        },
+        "vendor_id": {
+          "title": "Vendor Id",
+          "type": "string"
+        },
+        "vendor_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vendor Label"
+        }
+      },
+      "required": [
+        "bid_id",
+        "vendor_id",
+        "price",
+        "exp_delay_cost",
+        "cvar90",
+        "trc",
+        "p_best"
+      ],
+      "title": "AwardRanking",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "package_item_id": {
+      "title": "Package Item Id",
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "ranking": {
+      "items": {
+        "$ref": "#/$defs/AwardRanking"
+      },
+      "title": "Ranking",
+      "type": "array"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    },
+    "recommended_bid_id": {
+      "title": "Recommended Bid Id",
+      "type": "string"
+    },
+    "risk_aversion": {
+      "default": 0.0,
+      "title": "Risk Aversion",
+      "type": "number"
+    }
+  },
+  "required": [
+    "provenance",
+    "package_item_id",
+    "recommended_bid_id",
+    "ranking",
+    "reasons"
+  ],
+  "title": "AwardRecommendation",
+  "type": "object"
+}

@@ -1,0 +1,150 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bid_id": {
+      "title": "Bid Id",
+      "type": "string"
+    },
+    "price": {
+      "exclusiveMinimum": 0,
+      "title": "Price",
+      "type": "number"
+    },
+    "quoted_at": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quoted At"
+    },
+    "quoted_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quoted Date"
+    },
+    "quoted_lead_time_days": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quoted Lead Time Days"
+    },
+    "source": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "validity": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Validity"
+    },
+    "vendor_id": {
+      "title": "Vendor Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "bid_id",
+    "vendor_id",
+    "price",
+    "source"
+  ],
+  "title": "Bid",
+  "type": "object"
+}

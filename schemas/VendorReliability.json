@@ -1,0 +1,246 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RevisionMomentum": {
+      "additionalProperties": false,
+      "properties": {
+        "lag1_autocorr": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lag1 Autocorr"
+        },
+        "max_consecutive_slips": {
+          "default": 0,
+          "title": "Max Consecutive Slips",
+          "type": "integer"
+        },
+        "mean_normalized_revision": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mean Normalized Revision"
+        },
+        "n_revisions": {
+          "default": 0,
+          "title": "N Revisions",
+          "type": "integer"
+        },
+        "p_slip_after_slip": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "P Slip After Slip"
+        },
+        "t_stat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "T Stat"
+        }
+      },
+      "title": "RevisionMomentum",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "bias_ci90": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "title": "Bias Ci90",
+      "type": "array"
+    },
+    "bias_mean": {
+      "title": "Bias Mean",
+      "type": "number"
+    },
+    "bias_sd": {
+      "title": "Bias Sd",
+      "type": "number"
+    },
+    "label": {
+      "enum": [
+        "RELIABLE",
+        "OPTIMISTIC",
+        "PADDED",
+        "UNCERTAIN",
+        "INSUFFICIENT_DATA"
+      ],
+      "title": "Label",
+      "type": "string"
+    },
+    "momentum": {
+      "$ref": "#/$defs/RevisionMomentum"
+    },
+    "n_eff": {
+      "title": "N Eff",
+      "type": "number"
+    },
+    "n_obs": {
+      "title": "N Obs",
+      "type": "integer"
+    },
+    "p_optimistic": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "P Optimistic",
+      "type": "number"
+    },
+    "p_padded": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "P Padded",
+      "type": "number"
+    },
+    "pis": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Pis",
+      "type": "number"
+    },
+    "posterior": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "NIG params: m, Lambda, a, b, m0, kappa0",
+      "title": "Posterior",
+      "type": "object"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "#/$defs/Provenance"
+      },
+      "title": "Provenance",
+      "type": "array"
+    },
+    "sigma_mean": {
+      "title": "Sigma Mean",
+      "type": "number"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "vendor_id": {
+      "title": "Vendor Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "provenance",
+    "vendor_id",
+    "n_obs",
+    "n_eff",
+    "bias_mean",
+    "bias_ci90",
+    "bias_sd",
+    "sigma_mean",
+    "pis",
+    "p_optimistic",
+    "p_padded",
+    "label",
+    "summary"
+  ],
+  "title": "VendorReliability",
+  "type": "object"
+}

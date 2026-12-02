@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "SUBMITTAL_PREP",
+        "SUBMITTAL_REVIEW",
+        "RELEASE",
+        "FABRICATION",
+        "FAT",
+        "SHIPPING",
+        "ON_SITE"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An INPUT catalog offer. The optimizer chooses among these; it never invents one.",
+  "properties": {
+    "action_id": {
+      "title": "Action Id",
+      "type": "string"
+    },
+    "cost": {
+      "minimum": 0,
+      "title": "Cost",
+      "type": "number"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "effect": {
+      "additionalProperties": true,
+      "title": "Effect",
+      "type": "object"
+    },
+    "exclusive_group": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exclusive Group"
+    },
+    "item_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Item Id"
+    },
+    "kind": {
+      "enum": [
+        "EXPEDITE",
+        "AIR_FREIGHT",
+        "ALT_SOURCE",
+        "RESEQUENCE",
+        "TEMP_POWER",
+        "CHASE"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "reversible": {
+      "default": true,
+      "title": "Reversible",
+      "type": "boolean"
+    },
+    "source": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Stage"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "action_id",
+    "kind",
+    "cost",
+    "source"
+  ],
+  "title": "Action",
+  "type": "object"
+}

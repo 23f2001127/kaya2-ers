@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "ItemRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "criticality_index": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Criticality Index",
+          "type": "number"
+        },
+        "cruciality": {
+          "title": "Cruciality",
+          "type": "number"
+        },
+        "expected_arrival": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Arrival"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "p_late_vs_roj": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P Late Vs Roj",
+          "type": "number"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "shapley_ci95": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Shapley Ci95",
+          "type": "array"
+        },
+        "shapley_cost": {
+          "title": "Shapley Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "provenance",
+        "item_id",
+        "shapley_cost",
+        "shapley_ci95",
+        "criticality_index",
+        "cruciality",
+        "p_late_vs_roj"
+      ],
+      "title": "ItemRisk",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "correlation_mode": {
+      "enum": [
+        "independent",
+        "copula"
+      ],
+      "title": "Correlation Mode",
+      "type": "string"
+    },
+    "cvar90_delay_cost": {
+      "title": "Cvar90 Delay Cost",
+      "type": "number"
+    },
+    "expected_delay_cost": {
+      "title": "Expected Delay Cost",
+      "type": "number"
+    },
+    "expected_delay_days": {
+      "title": "Expected Delay Days",
+      "type": "number"
+    },
+    "item_risk": {
+      "items": {
+        "$ref": "#/$defs/ItemRisk"
+      },
+      "title": "Item Risk",
+      "type": "array"
+    },
+    "mc_standard_errors": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Mc Standard Errors",
+      "type": "object"
+    },
+    "n_scenarios": {
+      "title": "N Scenarios",
+      "type": "integer"
+    },
+    "p_on_time": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "P On Time",
+      "type": "number"
+    },
+    "plan_delay_cost": {
+      "default": 0.0,
+      "title": "Plan Delay Cost",
+      "type": "number"
+    },
+    "quantile_dates": {
+      "additionalProperties": {
+        "format": "date",
+        "type": "string"
+      },
+      "title": "Quantile Dates",
+      "type": "object"
+    },
+    "seed": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Seed"
+    },
+    "target": {
+      "format": "date",
+      "title": "Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "target",
+    "p_on_time",
+    "quantile_dates",
+    "expected_delay_days",
+    "expected_delay_cost",
+    "cvar90_delay_cost",
+    "correlation_mode",
+    "n_scenarios"
+  ],
+  "title": "EnergizationRisk",
+  "type": "object"
+}

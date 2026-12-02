@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ers-suite": {
+      "command": "uv",
+      "args": ["run", "--directory", "<absolute path to this repo>", "ers", "mcp", "suite"],
+      "env": { "ERS_LLM_BACKEND": "auto" }
+    }
+  }
+}

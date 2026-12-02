@@ -1,0 +1,302 @@
+{
+  "$defs": {
+    "CalibrationInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "calib_set_size": {
+          "title": "Calib Set Size",
+          "type": "integer"
+        },
+        "empirical_coverage": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Empirical Coverage",
+          "type": "object"
+        },
+        "method": {
+          "enum": [
+            "none",
+            "split_conformal",
+            "mondrian_conformal",
+            "variance_recalibration"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "nominal_levels": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Nominal Levels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "method",
+        "nominal_levels",
+        "calib_set_size"
+      ],
+      "title": "CalibrationInfo",
+      "type": "object"
+    },
+    "DriverBreakdown": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_days": {
+          "title": "Baseline Days",
+          "type": "number"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/DriverEffect"
+          },
+          "title": "Effects",
+          "type": "array"
+        },
+        "stage": {
+          "$ref": "#/$defs/Stage",
+          "default": "FABRICATION"
+        }
+      },
+      "required": [
+        "baseline_days"
+      ],
+      "title": "DriverBreakdown",
+      "type": "object"
+    },
+    "DriverEffect": {
+      "additionalProperties": false,
+      "properties": {
+        "feature": {
+          "title": "Feature",
+          "type": "string"
+        },
+        "multiplier": {
+          "title": "Multiplier",
+          "type": "number"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        }
+      },
+      "required": [
+        "feature",
+        "multiplier",
+        "note"
+      ],
+      "title": "DriverEffect",
+      "type": "object"
+    },
+    "DurationDistribution": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalibrationInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "family": {
+          "enum": [
+            "point",
+            "lognormal",
+            "shifted_lognormal",
+            "student_t",
+            "quantile_table"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "lower_bound": {
+          "default": 0.0,
+          "title": "Lower Bound",
+          "type": "number"
+        },
+        "mean": {
+          "title": "Mean",
+          "type": "number"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "quantiles": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Quantiles",
+          "type": "object"
+        },
+        "std": {
+          "minimum": 0.0,
+          "title": "Std",
+          "type": "number"
+        },
+        "unit": {
+          "const": "days",
+          "default": "days",
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "family",
+        "quantiles",
+        "mean",
+        "std"
+      ],
+      "title": "DurationDistribution",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "SUBMITTAL_PREP",
+        "SUBMITTAL_REVIEW",
+        "RELEASE",
+        "FABRICATION",
+        "FAT",
+        "SHIPPING",
+        "ON_SITE"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_sufficiency": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Data Sufficiency",
+      "type": "object"
+    },
+    "drivers": {
+      "$ref": "#/$defs/DriverBreakdown"
+    },
+    "item_id": {
+      "title": "Item Id",
+      "type": "string"
+    },
+    "stages": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DurationDistribution"
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/Stage"
+      },
+      "title": "Stages",
+      "type": "object"
+    }
+  },
+  "required": [
+    "item_id",
+    "stages",
+    "drivers"
+  ],
+  "title": "ItemForecast",
+  "type": "object"
+}

@@ -1,0 +1,632 @@
+{
+  "$defs": {
+    "ChaseItem": {
+      "additionalProperties": false,
+      "properties": {
+        "evoi": {
+          "title": "Evoi",
+          "type": "number"
+        },
+        "evoi_ci95": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Evoi Ci95",
+          "type": "array"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "stage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "vendor_id": {
+          "title": "Vendor Id",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "vendor_id",
+        "item_id",
+        "question",
+        "evoi",
+        "evoi_ci95",
+        "why"
+      ],
+      "title": "ChaseItem",
+      "type": "object"
+    },
+    "EnergizationRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "correlation_mode": {
+          "enum": [
+            "independent",
+            "copula"
+          ],
+          "title": "Correlation Mode",
+          "type": "string"
+        },
+        "cvar90_delay_cost": {
+          "title": "Cvar90 Delay Cost",
+          "type": "number"
+        },
+        "expected_delay_cost": {
+          "title": "Expected Delay Cost",
+          "type": "number"
+        },
+        "expected_delay_days": {
+          "title": "Expected Delay Days",
+          "type": "number"
+        },
+        "item_risk": {
+          "items": {
+            "$ref": "#/$defs/ItemRisk"
+          },
+          "title": "Item Risk",
+          "type": "array"
+        },
+        "mc_standard_errors": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Mc Standard Errors",
+          "type": "object"
+        },
+        "n_scenarios": {
+          "title": "N Scenarios",
+          "type": "integer"
+        },
+        "p_on_time": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P On Time",
+          "type": "number"
+        },
+        "plan_delay_cost": {
+          "default": 0.0,
+          "title": "Plan Delay Cost",
+          "type": "number"
+        },
+        "quantile_dates": {
+          "additionalProperties": {
+            "format": "date",
+            "type": "string"
+          },
+          "title": "Quantile Dates",
+          "type": "object"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "target": {
+          "format": "date",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "p_on_time",
+        "quantile_dates",
+        "expected_delay_days",
+        "expected_delay_cost",
+        "cvar90_delay_cost",
+        "correlation_mode",
+        "n_scenarios"
+      ],
+      "title": "EnergizationRisk",
+      "type": "object"
+    },
+    "ItemRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "criticality_index": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Criticality Index",
+          "type": "number"
+        },
+        "cruciality": {
+          "title": "Cruciality",
+          "type": "number"
+        },
+        "expected_arrival": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Arrival"
+        },
+        "item_id": {
+          "title": "Item Id",
+          "type": "string"
+        },
+        "p_late_vs_roj": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "P Late Vs Roj",
+          "type": "number"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "shapley_ci95": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Shapley Ci95",
+          "type": "array"
+        },
+        "shapley_cost": {
+          "title": "Shapley Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "provenance",
+        "item_id",
+        "shapley_cost",
+        "shapley_ci95",
+        "criticality_index",
+        "cruciality",
+        "p_late_vs_roj"
+      ],
+      "title": "ItemRisk",
+      "type": "object"
+    },
+    "ProposedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approval Id"
+        },
+        "cost": {
+          "default": 0.0,
+          "title": "Cost",
+          "type": "number"
+        },
+        "days_gained_p50": {
+          "title": "Days Gained P50",
+          "type": "number"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "enum": [
+                "EXPEDITE",
+                "AIR_FREIGHT",
+                "ALT_SOURCE",
+                "RESEQUENCE",
+                "TEMP_POWER",
+                "CHASE"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "marginal_benefit": {
+          "title": "Marginal Benefit",
+          "type": "number"
+        },
+        "provenance": {
+          "items": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "title": "Provenance",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "requires_approval": {
+          "title": "Requires Approval",
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "PENDING_APPROVAL",
+            "APPROVED",
+            "REJECTED",
+            "COMMITTED"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provenance",
+        "action_id",
+        "status",
+        "marginal_benefit",
+        "days_gained_p50",
+        "requires_approval",
+        "rationale"
+      ],
+      "title": "ProposedAction",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "\"line 14\", \"chars 220-268\", \"row 1832\", \"00:01:12\", \"p.3\"",
+          "title": "Locator"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "ref": {
+          "description": "doc_id / dataset path / URL / model name+version / approval id",
+          "minLength": 1,
+          "title": "Ref",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "DOCUMENT",
+            "RECORDING",
+            "DATASET_ROW",
+            "BENCHMARK",
+            "WEBSITE",
+            "MODEL",
+            "INPUT",
+            "HUMAN"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_type",
+        "ref"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "RecoveryPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "chosen": {
+          "items": {
+            "$ref": "#/$defs/ProposedAction"
+          },
+          "title": "Chosen",
+          "type": "array"
+        },
+        "expected_cost_after": {
+          "title": "Expected Cost After",
+          "type": "number"
+        },
+        "expected_cost_before": {
+          "title": "Expected Cost Before",
+          "type": "number"
+        },
+        "greedy_action_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Greedy Action Ids",
+          "type": "array"
+        },
+        "oos_scenarios": {
+          "default": 0,
+          "title": "Oos Scenarios",
+          "type": "integer"
+        },
+        "p_beats_runner_up": {
+          "title": "P Beats Runner Up",
+          "type": "number"
+        },
+        "p_on_time_after": {
+          "title": "P On Time After",
+          "type": "number"
+        },
+        "p_on_time_before": {
+          "title": "P On Time Before",
+          "type": "number"
+        },
+        "runner_up": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Runner Up",
+          "type": "array"
+        },
+        "solver": {
+          "enum": [
+            "greedy",
+            "milp_saa",
+            "enumeration"
+          ],
+          "title": "Solver",
+          "type": "string"
+        },
+        "solver_status": {
+          "default": "optimal",
+          "title": "Solver Status",
+          "type": "string"
+        },
+        "total_cost": {
+          "default": 0.0,
+          "title": "Total Cost",
+          "type": "number"
+        }
+      },
+      "required": [
+        "expected_cost_before",
+        "expected_cost_after",
+        "p_on_time_before",
+        "p_on_time_after",
+        "p_beats_runner_up",
+        "solver"
+      ],
+      "title": "RecoveryPlan",
+      "type": "object"
+    },
+    "ReviewTask": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "AMBIGUOUS_LINK",
+            "AMBIGUOUS_DATE",
+            "CONFLICT",
+            "LOW_CONFIDENCE",
+            "EXTRACTION_FAILED",
+            "FORECAST_OOD",
+            "PROMISE_DISAGREEMENT",
+            "APPROVAL",
+            "CLOSE_CALL",
+            "AWARD_REVIEW",
+            "OTHER"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Refs",
+          "type": "array"
+        },
+        "specialist": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Specialist"
+        },
+        "status": {
+          "default": "OPEN",
+          "enum": [
+            "OPEN",
+            "RESOLVED",
+            "DISMISSED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "kind",
+        "reason",
+        "created_at"
+      ],
+      "title": "ReviewTask",
+      "type": "object"
+    },
+    "Stage": {
+      "enum": [
+        "SUBMITTAL_PREP",
+        "SUBMITTAL_REVIEW",
+        "RELEASE",
+        "FABRICATION",
+        "FAT",
+        "SHIPPING",
+        "ON_SITE"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "title": "As Of",
+      "type": "string"
+    },
+    "chases": {
+      "items": {
+        "$ref": "#/$defs/ChaseItem"
+      },
+      "title": "Chases",
+      "type": "array"
+    },
+    "plan": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RecoveryPlan"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "project_id": {
+      "title": "Project Id",
+      "type": "string"
+    },
+    "review_tasks": {
+      "items": {
+        "$ref": "#/$defs/ReviewTask"
+      },
+      "title": "Review Tasks",
+      "type": "array"
+    },
+    "risk": {
+      "$ref": "#/$defs/EnergizationRisk"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "project_id",
+    "as_of",
+    "risk"
+  ],
+  "title": "PipelineResult",
+  "type": "object"
+}
