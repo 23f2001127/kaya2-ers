@@ -134,7 +134,7 @@ cd web && npm install && npm run dev                      # dashboard on :5173
   ```
 - [ ] **T0.5** `ers/cli.py` Typer app with stub subcommands: `generate, pipeline, replay, api, mcp, eval, demo, export-schemas`.
 - [ ] **T0.6** CI script `scripts/check.ps1` and `scripts/check.sh`: `uv run ruff check . && uv run pytest -q`.
-- [ ] **T0.7** Vite React TS app in `web/` with Tailwind and Recharts, a router with 8 empty pages (MD §11). `[M]`
+- [x] **T0.7** Vite React TS app in `web/` with Tailwind and Recharts, a router with 8 empty pages (MD §11). `[M]`
 
 **Done when:** `uv run ers --help` lists the commands, `uv run pytest` passes (empty), and `npm run dev` shows 8 page routes.
 
@@ -185,38 +185,38 @@ cd web && npm install && npm run dev                      # dashboard on :5173
 
 Spec: **MD §9**. Output folder layout in MD §9.2. Every generated entity has `is_synthetic=True` and a synthetic name.
 
-- [ ] **T2.1** `[M]` `data/benchmarks/lead_times.yaml`, schema in MD §9.4. Fill each category; open each URL and copy the exact quote; set `verified_by`. Unknown categories → `assumption: true` with reasoning. **No number without a source or an `assumption` flag.**
-- [ ] **T2.2** `[A]` `generator/durations.py`: per (category, stage) lognormal from the benchmarks (median → `mu = ln(median_days)`; `sigma = ln(p90/p50)/1.2816`); feature multipliers; manufacturer effect `u_m ~ N(0, 0.1²)`; correlated sampling via the same copula as S4 (reuse `simulator/copula.py` once it exists; until then a local implementation with the same signature). The *true* loadings are drawn around the defaults (±0.1).
-- [ ] **T2.3** `[A]` `generator/vendors.py`:
+- [x] **T2.1** `[M]` `data/benchmarks/lead_times.yaml`, schema in MD §9.4. Fill each category; open each URL and copy the exact quote; set `verified_by`. Unknown categories → `assumption: true` with reasoning. **No number without a source or an `assumption` flag.**
+- [x] **T2.2** `[A]` `generator/durations.py`: per (category, stage) lognormal from the benchmarks (median → `mu = ln(median_days)`; `sigma = ln(p90/p50)/1.2816`); feature multipliers; manufacturer effect `u_m ~ N(0, 0.1²)`; correlated sampling via the same copula as S4 (reuse `simulator/copula.py` once it exists; until then a local implementation with the same signature). The *true* loadings are drawn around the defaults (±0.1).
+- [x] **T2.3** `[A]` `generator/vendors.py`:
   - 8–15 vendors;
   - categories, 1–2 factories each;
-  - `b_v ~ N(0.10, 0.08²)`, with forced archetypes: honest (|b| < 0.02), strong optimist (b ≈ 0.25), padder (b ≈ −0.05);
+  - `b_v ~ N(0.10, 0.08²)`, with forced archetypes: honest (|b| < 0.02), strong optimist (b ≈ 0.25), padder (b ≈ −0.10);
   - `σ_v ~ U(0.6, 1.6)`;
   - 20% "late-revealing" vendors, whose bias grows as the remaining horizon shrinks (e.g. `b_eff = b_v·(1 + 0.5·(1 − h/h0))`).
-- [ ] **T2.4** `[M]` `generator/schedule.py`:
+- [x] **T2.4** `[M]` `generator/schedule.py`:
   - halls (1–3) and item counts per hall (MD §9.3);
   - tags `<CAT>-<HALL>-<NN>` (e.g. `SG-B-02`, `TX-A-01`, `GEN-A-04`, `UPS-B-03`, `CH-A-02`, `BW-A-01`, `MTX-C-01` for campus);
   - activities: construction readiness per hall, install per item, commissioning L2–L5 per hall system, utility `EXTERNAL`, `ENERGIZATION` milestone (Hall-A);
   - ROJ dates = install start − buffer;
   - set `D` by binary search so the baseline P(on time) is in [0.35, 0.70] (calls the simulator once S4 exists; before then, use a heuristic).
-- [ ] **T2.5** `[A]` `generator/promises.py`: for each item milestone, promise times ~ Poisson (every 14–42 days) from order to completion; each promise `p = true_date − b_eff·h − σ_v·sqrt(h)·ε` (MD §9.3 step 4). Record `(stated_at, promised_date, actual_date)`.
-- [ ] **T2.6** `[A]` `generator/history.py`: simulate 6–12 past projects with the same vendors → `history/orders.csv` (columns: `project_id,item_id,category,custom_design,voltage_class,rating_bucket,quantity,manufacturer_id,vendor_id,order_date,<stage>_days...`) and `history/promises.csv` (`project_id,item_id,vendor_id,stage,stated_at,promised_date,actual_date`).
-- [ ] **T2.7** `[M]` `data/templates/` (Jinja2), **≥ 40 templates** across EMAIL, CALL_TRANSCRIPT (with `[mm:ss]` timestamps), VENDOR_LETTER. The mix:
+- [x] **T2.5** `[A]` `generator/promises.py`: for each item milestone, promise times ~ Poisson (every 14–42 days) from order to completion; each promise `p = true_date − b_eff·h − σ_v·sqrt(h)·ε` (MD §9.3 step 4). Record `(stated_at, promised_date, actual_date)`.
+- [x] **T2.6** `[A]` `generator/history.py`: simulate 6–12 past projects with the same vendors → `history/orders.csv` (columns: `project_id,item_id,category,custom_design,voltage_class,rating_bucket,quantity,manufacturer_id,vendor_id,order_date,<stage>_days...`) and `history/promises.csv` (`project_id,item_id,vendor_id,stage,stated_at,promised_date,actual_date`).
+- [x] **T2.7** `[M]` `data/templates/` (Jinja2), **≥ 40 templates** across EMAIL, CALL_TRANSCRIPT (with `[mm:ss]` timestamps), VENDOR_LETTER. The mix:
   - date styles: explicit / relative / vague;
   - reference styles: tag / PO line / description only;
   - conditional, retraction, thread replies, conflicting updates;
   - 10% irrelevant chatter.
   - Each template declares which slots it fills.
   - Footer on every document: `-- SYNTHETIC DOCUMENT FOR HACKATHON DEMO --`.
-- [ ] **T2.8** `[M]` `generator/documents.py`: render promise and status events into documents; write `_truth/doc_labels.jsonl` (per doc: list of `{item_id, stage, promised_date, date_resolution, quote}`). The quote in the label must be an exact substring of the rendered text (assert).
-- [ ] **T2.9** `[A]` `generator/catalog.py`:
+- [x] **T2.8** `[M]` `generator/documents.py`: render promise and status events into documents; write `_truth/doc_labels.jsonl` (per doc: list of `{item_id, stage, promised_date, date_resolution, quote}`). The quote in the label must be an exact substring of the rendered text (assert).
+- [x] **T2.9** `[A]` `generator/catalog.py`:
   - action offers (EXPEDITE, AIR_FREIGHT, ALT_SOURCE with alt vendor + its own history rows, RESEQUENCE edge changes, TEMP_POWER), each with a rendered source document;
   - `catalog/bids.json` for one not-yet-awarded package (3–4 bids).
-- [ ] **T2.10** `[A]` `generator/events.py`:
+- [x] **T2.10** `[A]` `generator/events.py`:
   - the time-ordered `events/stream.jsonl` from `as_of` for 8–12 weeks: `{event_id, ts, kind: DOC_ARRIVED|STAGE_COMPLETED|TOOL_FAILURE|DOC_MISSING, payload}`;
   - **plant** one dramatic event for the demo: a power transformer slip plus a second item from the same factory slipping within 10 days.
-- [ ] **T2.11** `generator/world.py` + CLI `ers generate --seed S --out DIR` writes the full folder plus `manifest.json` (all parameters, benchmark file hash, generator version). **The same seed gives a byte-identical output.**
-- [ ] **T2.12** `[M]` `docs/DATASET.md`: how the data is built, what's synthetic, the benchmark table with sources, the truth/visible split, known simplifications.
+- [x] **T2.11** `generator/world.py` + CLI `ers generate --seed S --out DIR` writes the full folder plus `manifest.json` (all parameters, benchmark file hash, generator version). **The same seed gives a byte-identical output.**
+- [x] **T2.12** `[M]` `docs/DATASET.md`: how the data is built, what's synthetic, the benchmark table with sources, the truth/visible split, known simplifications.
 
 **Tests:**
 - determinism (same seed → same hashes);
@@ -232,11 +232,11 @@ Spec: **MD §9**. Output folder layout in MD §9.2. Every generated entity has `
 Each specialist exposes **service functions** decorated with `@audited` that take schema objects and return `Envelope[...]`. Formulas are in **MD §7.x**; implement them exactly.
 
 ### 6.1 S1 Extractor `[P]` (MD §7.1)
-- [ ] **T3.1.1** `prepass.py`:
+- [x] **T3.1.1** `prepass.py`:
   - normalize text while keeping an offset map;
   - regexes for tags `\b[A-Z]{2,4}-[A-Z]-\d{2}\b`, `PO-\d{3,6}`, PO line `line \d+`;
   - date candidates via `dateparser.search.search_dates` with `RELATIVE_BASE=received_at`.
-- [ ] **T3.1.2** `llm.py`: Claude structured extraction with the Anthropic Python SDK:
+- [x] **T3.1.2** `llm.py`: Claude structured extraction with the Anthropic Python SDK:
   ```python
   import anthropic
   from ers.schema.evidence import LLMExtractionBatch   # Pydantic: list of {quote, stage, date_text, resolved_date, date_resolution, item_ref_text, flags}
@@ -255,16 +255,16 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
   - Keep the system prompt constant so it is cacheable. Put the registry summary (tags, descriptions, vendor names) in the user message.
   - Enable server-side refusal fallbacks per the current Anthropic docs if available for the chosen model.
   - Cost estimate uses the prices in `config/settings.yaml` (`llm.prices`: Opus 5.5 $4/$20 per MTok in/out; Haiku 5.5 $0.10/$0.50).
-- [ ] **T3.1.3** `verify.py`: `verify_quote(doc_text, quote) -> span | None` (exact after whitespace normalization; else rapidfuzz `partial_ratio ≥ 98` with alignment). Unverified → `RejectedExtraction(reason="UNVERIFIED_QUOTE")`. Also implement the date sanity checks.
-- [ ] **T3.1.4** `link.py`: scoring per MD §7.1 step 5; `LinkResult` with candidates, method list, `link_confidence = clip(top1 * (top1 - top2) / 0.15, 0, 1)` capped at `top1`; `AMBIGUOUS_LINK` if `top1 < 0.6` or margin `< 0.15`.
-- [ ] **T3.1.5** `conflicts.py`: same (item, stage), different docs within 7 days, |Δdate| > 7 days → `CONFLICT` on both.
-- [ ] **T3.1.6** `service.py`:
+- [x] **T3.1.3** `verify.py`: `verify_quote(doc_text, quote) -> span | None` (exact after whitespace normalization; else rapidfuzz `partial_ratio ≥ 98` with alignment). Unverified → `RejectedExtraction(reason="UNVERIFIED_QUOTE")`. Also implement the date sanity checks.
+- [x] **T3.1.4** `link.py`: scoring per MD §7.1 step 5; `LinkResult` with candidates, method list, `link_confidence = clip(top1 * (top1 - top2) / 0.15, 0, 1)` capped at `top1`; `AMBIGUOUS_LINK` if `top1 < 0.6` or margin `< 0.15`.
+- [x] **T3.1.5** `conflicts.py`: same (item, stage), different docs within 7 days, |Δdate| > 7 days → `CONFLICT` on both.
+- [x] **T3.1.6** `service.py`:
   - `extract_promises(documents, registry, thread_context=None) -> Envelope[ExtractionResult]`;
   - `link_reference(text, registry) -> Envelope[LinkResult]`;
   - confidence per MD §7.1;
   - review tasks created;
   - API failure → mark `EXTRACTION_FAILED`, continue.
-- [ ] **T3.1.7** Offline test double: `FakeLLM` that returns labels from fixtures, so unit tests never call the API. One integration test, marked `@pytest.mark.live`, calls the real API on 3 docs.
+- [x] **T3.1.7** Offline test double: `FakeLLM` that returns labels from fixtures, so unit tests never call the API. One integration test, marked `@pytest.mark.live`, calls the real API on 3 docs.
 
 **Tests:**
 - quote verifier (exact, whitespace variance, fuzzy, rejection);
@@ -274,9 +274,9 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
 - the "unverified quotes reach output = 0" property over the fixtures.
 
 ### 6.2 S2 Forecaster `[A]` (MD §7.2)
-- [ ] **T3.2.1** `features.py`: build the design matrix (one-hot category, custom bool, ordinal voltage and rating, log quantity, order quarter), plus manufacturer ids.
-- [ ] **T3.2.2** `model.py`: per stage, ridge log-linear regression (sklearn `Ridge`) + empirical-Bayes manufacturer effect (shrink mean residual by `n_m/(n_m + σ²/τ²)`; estimate τ² by method of moments, floored at 1e-4) + residual σ per category.
-- [ ] **T3.2.3** `conformal.py`:
+- [x] **T3.2.1** `features.py`: build the design matrix (one-hot category, custom bool, ordinal voltage and rating, log quantity, order quarter), plus manufacturer ids.
+- [x] **T3.2.2** `model.py`: per stage, ridge log-linear regression (sklearn `Ridge`) + empirical-Bayes manufacturer effect (shrink mean residual by `n_m/(n_m + σ²/τ²)`; estimate τ² by method of moments, floored at 1e-4) + residual σ per category.
+- [x] **T3.2.3** `conformal.py`:
   - split by **project** (60/20/20);
   - normalized residuals `r = (log y − μ̂)/σ̂`;
   - per-category (Mondrian) when ≥ 30 rows, else pooled;
@@ -284,10 +284,10 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
   - produce calibrated quantiles p05…p95 (p05/p95 from level 0.9, p10/p90 from 0.8, p25/p75 from 0.5, p50 = μ̂ adjusted by the median residual);
   - sort to prevent crossing;
   - fill `CalibrationInfo` with coverage on the calibration fold.
-- [ ] **T3.2.4** `truncation.py`: in-progress stage → remaining-duration `Dist` via `truncate_below(elapsed)`.
-- [ ] **T3.2.5** `orderby.py`: Monte Carlo sum of the stage chain (N = 20k, seed) → `Q_chain(α)` → `order_by = roj − Q`.
-- [ ] **T3.2.6** `drivers.py`: multiplicative effects `exp(β_k x_k)`, the manufacturer effect with its n, and the baseline with a benchmark provenance.
-- [ ] **T3.2.7** `service.py`: `fit_forecaster(history_ref) -> Envelope[FitReport]`, `forecast_lead_time(item, as_of, stage_status=None)`, `order_by_date(item, roj_date, confidence_level=0.9)`, `explain_forecast(item)`. Confidence per MD §7.2. Models are persisted to `state/models/forecaster_<hash>.json` (coefficients only; no pickle).
+- [x] **T3.2.4** `truncation.py`: in-progress stage → remaining-duration `Dist` via `truncate_below(elapsed)`.
+- [x] **T3.2.5** `orderby.py`: Monte Carlo sum of the stage chain (N = 20k, seed) → `Q_chain(α)` → `order_by = roj − Q`.
+- [x] **T3.2.6** `drivers.py`: multiplicative effects `exp(β_k x_k)`, the manufacturer effect with its n, and the baseline with a benchmark provenance.
+- [x] **T3.2.7** `service.py`: `fit_forecaster(history_ref) -> Envelope[FitReport]`, `forecast_lead_time(item, as_of, stage_status=None)`, `order_by_date(item, roj_date, confidence_level=0.9)`, `explain_forecast(item)`. Confidence per MD §7.2. Models are persisted to `state/models/forecaster_<hash>.json` (coefficients only; no pickle).
 
 **Tests:**
 - recovers known coefficients on simulated data;
@@ -297,13 +297,13 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
 - order-by date decreases as α increases.
 
 ### 6.3 S3 Reliability `[A]` (MD §7.3)
-- [ ] **T3.3.1** `posterior.py`:
+- [x] **T3.3.1** `posterior.py`:
   - NIG regression through the origin on `z = e/sqrt(h)`, `x = sqrt(h)`, with weights `w = 1/(#promises per item)`;
   - functions `prior_from_category(rows) -> (m0, κ0, a0, b0)` (empirical Bayes: m0 = weighted mean bias across vendors in the category), `update(prior, rows) -> Posterior(Λn, mn, an, bn)`, `bias_posterior(post) -> scipy.stats.t`, `predictive_slip(post, h) -> scipy.stats.t` with `df = 2an`, `loc = h·mn`, `scale = sqrt((bn/an)·h·(1 + h/Λn))`.
-- [ ] **T3.3.2** `integrity.py`: `PIS = P(|b| ≤ tol)` from the Student-t posterior; labels per MD §7.3; templated summary sentence.
-- [ ] **T3.3.3** `momentum.py`: revisions Δ normalized by sqrt(gap); mean + t-stat; lag-1 autocorrelation; `P(slip | last slip)` with a Beta(1,1) prior.
-- [ ] **T3.3.4** `fuse.py`: `fuse(inside: Dist, outside: Dist) -> (Dist, z)` by quantile averaging with weight `w = Var_out/(Var_in + Var_out)`; `z = |med_in − med_out|/sqrt(Var_in + Var_out)`; flags at 2 and 3.
-- [ ] **T3.3.5** `service.py`: `score_vendor`, `adjust_promise` (DateDistribution anchored at `as_of`, truncated below 0 for future milestones), `fuse_belief`, `update_with_actual` (idempotent on `promise_event_id`; persists the posterior in state). Confidence per MD §7.3.
+- [x] **T3.3.2** `integrity.py`: `PIS = P(|b| ≤ tol)` from the Student-t posterior; labels per MD §7.3; templated summary sentence.
+- [x] **T3.3.3** `momentum.py`: revisions Δ normalized by sqrt(gap); mean + t-stat; lag-1 autocorrelation; `P(slip | last slip)` with a Beta(1,1) prior.
+- [x] **T3.3.4** `fuse.py`: `fuse(inside: Dist, outside: Dist) -> (Dist, z)` by quantile averaging with weight `w = Var_out/(Var_in + Var_out)`; `z = |med_in − med_out|/sqrt(Var_in + Var_out)`; flags at 2 and 3.
+- [x] **T3.3.5** `service.py`: `score_vendor`, `adjust_promise` (DateDistribution anchored at `as_of`, truncated below 0 for future milestones), `fuse_belief`, `update_with_actual` (idempotent on `promise_event_id`; persists the posterior in state). Confidence per MD §7.3.
 
 **Tests:**
 - the posterior matches a brute-force 2-D grid posterior on a toy dataset (tolerance 1e-2);
@@ -313,29 +313,29 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
 - z > 3 → needs_human.
 
 ### 6.4 S4 Simulator `[A]` (MD §7.4)
-- [ ] **T3.4.1** `graph.py`:
+- [x] **T3.4.1** `graph.py`:
   - build a DAG from `ItemBelief`s and `Activity`s: item remaining stages as nodes in order; `ON_SITE` → install activity; install → commissioning chain → `ENERGIZATION`; `earliest_start` constraints; `EXTERNAL` utility node;
   - validate acyclic; compute the topological order once; integer node indices;
   - support edge overrides (RESEQUENCE) and bypasses (TEMP_POWER).
-- [ ] **T3.4.2** `copula.py`: `sample_uniforms(n_scen, nodes, factor_loadings, rng) -> U[n_scen, n_nodes]` using `Z = G·Λᵀ + sqrt(1 − rowsum(Λ²))·ε`; assert rowsum(Λ²) < 1; `independent=True` → ε only.
-- [ ] **T3.4.3** `engine.py`:
+- [x] **T3.4.2** `copula.py`: `sample_uniforms(n_scen, nodes, factor_loadings, rng) -> U[n_scen, n_nodes]` using `Z = G·Λᵀ + sqrt(1 − rowsum(Λ²))·ε`; assert rowsum(Λ²) < 1; `independent=True` → ε only.
+- [x] **T3.4.3** `engine.py`:
   - `durations = ppf_j(U[:, j])` per node (vectorized per node);
   - forward pass in topological order: `start = max(earliest, max(finish[preds]))`, `finish = start + d`;
   - return finish times `[n_scen, n_nodes]` (float32) and argmax-predecessor indices for critical-path tracing;
   - completed stages are fixed points; committed actions are applied via `planner/effects.py`.
-- [ ] **T3.4.4** `metrics.py`:
+- [x] **T3.4.4** `metrics.py`:
   - P(on time), quantile dates, E[delay], E[L], MCSE, VaR90/CVaR90;
   - criticality index (trace back from ENERGIZATION along the argmax preds; item i is critical if any of its nodes is on the traced path);
   - cruciality (Spearman via rank transform; vectorized);
   - `p_late_vs_roj`.
-- [ ] **T3.4.5** `shapley.py`:
+- [x] **T3.4.5** `shapley.py`:
   - common-random-numbers permutation Shapley;
   - players = items; `v(S) = E[L] − E[L(X^S)]`, where X^S has S's remaining durations set to plan;
   - "plan" = `StageRecord.planned_finish`-derived durations, or the latest promise point when no plan exists;
   - antithetic permutations; returns φ and a 95% CI per item;
   - `exact_shapley(...)` by enumeration for n ≤ 8 (test oracle);
   - efficiency check.
-- [ ] **T3.4.6** `service.py`: `simulate_energization`, `attribute_risk`, `compare_correlation`, `what_if(overrides)`. Confidence per MD §7.4. Rationale template for the top-3 risk owners.
+- [x] **T3.4.6** `service.py`: `simulate_energization`, `attribute_risk`, `compare_correlation`, `what_if(overrides)`. Confidence per MD §7.4. Rationale template for the top-3 risk owners.
 
 **Tests:**
 - a deterministic toy graph gives a known T_E;
@@ -346,17 +346,17 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
 - performance: N = 10k with 400 nodes < 2 s on a dev laptop (mark `@pytest.mark.perf`).
 
 ### 6.5 S5 Planner `[A]` (MD §7.5)
-- [ ] **T3.5.1** `effects.py`: apply an action set to the per-scenario duration matrix (EXPEDITE with Bernoulli success per scenario, AIR_FREIGHT replace, ALT_SOURCE replace the chain, RESEQUENCE edge edits, TEMP_POWER bypass + daily cost). Validate that the action is in the catalog (rule 5).
-- [ ] **T3.5.2** `greedy.py`: MD §7.5.3 stage A, with common random numbers, budget, exclusive groups; return the ordered actions with marginal gains.
-- [ ] **T3.5.3** `milp.py`:
+- [x] **T3.5.1** `effects.py`: apply an action set to the per-scenario duration matrix (EXPEDITE with Bernoulli success per scenario, AIR_FREIGHT replace, ALT_SOURCE replace the chain, RESEQUENCE edge edits, TEMP_POWER bypass + daily cost). Validate that the action is in the catalog (rule 5).
+- [x] **T3.5.2** `greedy.py`: MD §7.5.3 stage A, with common random numbers, budget, exclusive groups; return the ordered actions with marginal gains.
+- [x] **T3.5.3** `milp.py`:
   - build sparse matrices for the MD §7.5.3 stage B formulation;
   - solve with `scipy.optimize.milp` (integrality for `y`, continuous `t`, `u`; bounds; `options={"time_limit": cfg}`);
   - handle RESEQUENCE/TEMP_POWER by enumeration over ≤ 4 variants;
   - return the chosen action ids and solver status.
-- [ ] **T3.5.4** `evaluate.py`: out-of-sample evaluation on fresh scenarios (new seed); paired comparison → `p_beats_runner_up`; `expected_cost_after`, `p_on_time_after`.
-- [ ] **T3.5.5** `evoi.py`: MD §7.5.4 with R = 16 simulated answers, greedy re-optimization, restricted to the top-k items by φ plus open-action items; returns `ChaseItem`s with EVOI and CI; templated `question` and `why`.
-- [ ] **T3.5.6** `approvals.py`: create `PENDING_APPROVAL` records; `approve_action(approval_id, approver, decision, idempotency_key)`; COMMITTED actions are written to state; repeats are no-ops.
-- [ ] **T3.5.7** `service.py`: `recommend_recovery`, `plan_chases`, `evaluate_plan`, `approve_action`. Confidence per MD §7.5. Templated rationales citing the action's source document.
+- [x] **T3.5.4** `evaluate.py`: out-of-sample evaluation on fresh scenarios (new seed); paired comparison → `p_beats_runner_up`; `expected_cost_after`, `p_on_time_after`.
+- [x] **T3.5.5** `evoi.py`: MD §7.5.4 with R = 16 simulated answers, greedy re-optimization, restricted to the top-k items by φ plus open-action items; returns `ChaseItem`s with EVOI and CI; templated `question` and `why`.
+- [x] **T3.5.6** `approvals.py`: create `PENDING_APPROVAL` records; `approve_action(approval_id, approver, decision, idempotency_key)`; COMMITTED actions are written to state; repeats are no-ops.
+- [x] **T3.5.7** `service.py`: `recommend_recovery`, `plan_chases`, `evaluate_plan`, `approve_action`. Confidence per MD §7.5. Templated rationales citing the action's source document.
 
 **Tests:**
 - greedy picks the obviously best single action on a toy case;
@@ -367,7 +367,7 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
 - double approval → one commit.
 
 ### 6.6 S6 Award `[A]` maths, `[P]` wiring (MD §7.6)
-- [ ] **T3.6.1** `service.py`: `risk_adjusted_award(package, bids, project, beliefs, activities, risk_aversion=0.0)` using S3 adjust → S2 forecast → S3 fuse → S4 simulate, with common random numbers across bids; TRC; P(best) from paired fresh scenarios; templated reasons with the price delta, reliability evidence and expected-cost delta, each cited.
+- [x] **T3.6.1** `service.py`: `risk_adjusted_award(package, bids, project, beliefs, activities, risk_aversion=0.0)` using S3 adjust → S2 forecast → S3 fuse → S4 simulate, with common random numbers across bids; TRC; P(best) from paired fresh scenarios; templated reasons with the price delta, reliability evidence and expected-cost delta, each cited.
 
 **Tests:** a cheap but unreliable vendor loses to a pricier reliable one when the delay cost is high; it wins when the delay cost is ~0.
 
@@ -375,33 +375,33 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
 
 ## 7. Phase 4: Pipeline, replay, state (D3–D4) `[P]`
 
-- [ ] **T4.1** `pipeline/beliefs.py`: build `ItemBelief`s per item. Completed stages from actuals; the current/next promised milestone via S3 adjust + S2 outside view + fuse; the remaining stages from S2; correlation loadings from vendor factory / category commodity / logistics region.
-- [ ] **T4.2** `pipeline/run.py`: `run_pipeline(project_id, new_documents=None) -> Envelope[PipelineResult]`, running S1 on the new docs → persist events/review tasks → S3 updates for resolved promises → beliefs → S4 → S5 (plan + chases) → persist the run (deterministic `run_id` from the inputs hash + seed).
-- [ ] **T4.3** `pipeline/replay.py`: `ers replay --project P [--until DATE] [--step day]` processes `events/stream.jsonl` in order, using `once(event_id)` for idempotency. It checkpoints after each event; after each simulated day it calls `run_pipeline`. A `TOOL_FAILURE` event makes S1 raise for that doc → it is logged, retried on the next run, and the pipeline continues.
-- [ ] **T4.4** Resilience test (E8): run the replay, kill it at a random event (subprocess), restart, and compare the final state hash with an uninterrupted run (same seed). There must be zero duplicate approvals or commits.
+- [x] **T4.1** `pipeline/beliefs.py`: build `ItemBelief`s per item. Completed stages from actuals; the current/next promised milestone via S3 adjust + S2 outside view + fuse; the remaining stages from S2; correlation loadings from vendor factory / category commodity / logistics region.
+- [x] **T4.2** `pipeline/run.py`: `run_pipeline(project_id, new_documents=None) -> Envelope[PipelineResult]`, running S1 on the new docs → persist events/review tasks → S3 updates for resolved promises → beliefs → S4 → S5 (plan + chases) → persist the run (deterministic `run_id` from the inputs hash + seed).
+- [x] **T4.3** `pipeline/replay.py`: `ers replay --project P [--until DATE] [--step day]` processes `events/stream.jsonl` in order, using `once(event_id)` for idempotency. It checkpoints after each event; after each simulated day it calls `run_pipeline`. A `TOOL_FAILURE` event makes S1 raise for that doc → it is logged, retried on the next run, and the pipeline continues.
+- [x] **T4.4** Resilience test (E8): run the replay, kill it at a random event (subprocess), restart, and compare the final state hash with an uninterrupted run (same seed). There must be zero duplicate approvals or commits.
 
 ---
 
 ## 8. Phase 5: MCP servers (D3–D5) `[P]`
 
-- [ ] **T5.1** `mcp_servers/base.py`: helper `make_server(name, tools)` using the official MCP Python SDK (`from mcp.server.fastmcp import FastMCP`). Each tool function:
+- [x] **T5.1** `mcp_servers/base.py`: helper `make_server(name, tools)` using the official MCP Python SDK (`from mcp.server.fastmcp import FastMCP`). Each tool function:
   - takes schema-typed args (or `project_id` for suite tools);
   - calls the service;
   - returns `Envelope.model_dump(mode="json")`.
   - On an exception it returns an `Envelope` with `needs_human=True` and a warning; it never crashes.
   - Verify the API names against the installed `mcp` package docs before coding.
-- [ ] **T5.2** One server per specialist: `ers-extractor`, `ers-forecaster`, `ers-reliability`, `ers-simulator`, `ers-planner`, `ers-award`. Tools as listed in MD §7.x. **Every tool accepts inline objects**, so it works without our DB.
-- [ ] **T5.3** `ers-suite`: all tools + `run_pipeline(project_id, new_documents?)`, `get_project_status(project_id)`, `list_review_tasks(project_id)`, `resolve_review_task(task_id, resolution)`, `approve_action(approval_id, approver, decision, idempotency_key)`.
-- [ ] **T5.4** Tool descriptions (docstrings) written for an agent reader: *when to use it*, inputs, outputs, and "outputs include `confidence`, `needs_human`, `provenance`; if `needs_human` is true, ask a person before acting."
-- [ ] **T5.5** CLI `ers mcp <server> --transport stdio|http --port N`. `.mcp.json.example` for Claude Code, plus a Claude Desktop config snippet in the README.
-- [ ] **T5.6** Smoke test with the MCP Python client: list the tools and call each with fixtures.
+- [x] **T5.2** One server per specialist: `ers-extractor`, `ers-forecaster`, `ers-reliability`, `ers-simulator`, `ers-planner`, `ers-award`. Tools as listed in MD §7.x. **Every tool accepts inline objects**, so it works without our DB.
+- [x] **T5.3** `ers-suite`: all tools + `run_pipeline(project_id, new_documents?)`, `get_project_status(project_id)`, `list_review_tasks(project_id)`, `resolve_review_task(task_id, resolution)`, `approve_action(approval_id, approver, decision, idempotency_key)`.
+- [x] **T5.4** Tool descriptions (docstrings) written for an agent reader: *when to use it*, inputs, outputs, and "outputs include `confidence`, `needs_human`, `provenance`; if `needs_human` is true, ask a person before acting."
+- [x] **T5.5** CLI `ers mcp <server> --transport stdio|http --port N`. `.mcp.json.example` for Claude Code, plus a Claude Desktop config snippet in the README.
+- [x] **T5.6** Smoke test with the MCP Python client: list the tools and call each with fixtures.
 - [ ] **T5.7** **Amber demo** (D5): connect Claude Desktop/Code to `ers-suite` and run the three prompts in MD §12. Record the screen for the video.
 
 ---
 
 ## 9. Phase 6: API and dashboard (D2–D5) `[P]` API, `[M]` UI
 
-- [ ] **T6.1** `[P]` FastAPI `ers/api/app.py` with CORS for localhost:5173. Endpoints:
+- [x] **T6.1** `[P]` FastAPI `ers/api/app.py` with CORS for localhost:5173. Endpoints:
   - `GET /projects`, `GET /projects/{id}/status`, `GET /projects/{id}/risk?mode=copula|independent&as_of=`;
   - `GET /projects/{id}/items/{item_id}` (belief, stages, promise history, evidence);
   - `GET /projects/{id}/vendors`;
@@ -411,8 +411,8 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
   - `GET /projects/{id}/audit?limit=`;
   - `GET /documents/{doc_id}` (text + highlights);
   - `GET /projects/{id}/timeline` (risk snapshots per simulated day, for the slider).
-- [ ] **T6.2** `[M]` Generate TS types from `schemas/*.json`. Build every page **against fixture JSON first** (`web/src/fixtures/`, produced by `ers pipeline --dump-fixtures`), then swap in the API with TanStack Query.
-- [ ] **T6.3** `[M]` Pages (MD §11), in cut-line order: 1 Energization → 3 Item → 2 Risk owners → 4 Vendors → 5 Recovery → 8 Review & Audit → 6 Chase → 7 Award. Components:
+- [x] **T6.2** `[M]` Generate TS types from `schemas/*.json`. Build every page **against fixture JSON first** (`web/src/fixtures/`, produced by `ers pipeline --dump-fixtures`), then swap in the API with TanStack Query.
+- [x] **T6.3** `[M]` Pages (MD §11), in cut-line order: 1 Energization → 3 Item → 2 Risk owners → 4 Vendors → 5 Recovery → 8 Review & Audit → 6 Chase → 7 Award. Components:
   - `ProbabilityHeader`;
   - `EnergizationHistogram` (target line, P50/P80 markers);
   - `ShapleyVsCriticalityBars`;
@@ -426,7 +426,7 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
   - `AuditTable`;
   - `ProvenancePopover` (on every number);
   - `TimelineSlider`.
-- [ ] **T6.4** `[M]` Visual QA at 1920×1080: readable fonts in a screen recording, one accent colour for risk, ranges shown everywhere.
+- [x] **T6.4** `[M]` Visual QA at 1920×1080: readable fonts in a screen recording, one accent colour for risk, ranges shown everywhere.
 
 ---
 
@@ -434,34 +434,37 @@ Each specialist exposes **service functions** decorated with `@audited` that tak
 
 Implement in `ers/eval/` (the only place allowed `allow_truth=True`). Each eval writes `reports/<eval>/{summary.json, *.png, table.md}`. Held-out seeds: `10000–10049`. Definitions and pass bars: **MD §10**.
 
-- [ ] **T7.1** E1 calibration: interval coverage at 50/80/90 plus a PIT histogram for (a) point promise, (b) uncalibrated, (c) conformal; plus energization P80 coverage across projects.
-- [ ] **T7.2** E2 bias recovery: scatter of true vs posterior bias; label confusion matrix; error vs n_obs curve; the misspecified-vendor subset.
-- [ ] **T7.3** E3 decision quality: realized cost on the true future for B0/B1/B2/greedy/MILP at the same budget; mean, median, P90; bar chart.
-- [ ] **T7.4** E4 Shapley: exact vs estimator; efficiency; the CI-vs-Shapley example figure.
-- [ ] **T7.5** E5 EVOI: realized cost after answers under a call budget, for EVOI vs all-late vs random.
-- [ ] **T7.6** E6 extraction: precision, recall, date accuracy by resolution type, link accuracy, unverified-quote rate (must be 0), review rate.
-- [ ] **T7.7** E7 performance and cost: p50/p95 latency per tool; tokens and $ per doc and per pipeline run → `reports/e7/table.md` (copied into the README).
-- [ ] **T7.8** E8 resilience (T4.4 harness).
-- [ ] **T7.9** `ers eval all` runs everything and writes `reports/final/` for the README and deck.
+- [x] **T7.1** E1 calibration: interval coverage at 50/80/90 plus a PIT histogram for (a) point promise, (b) uncalibrated, (c) conformal; plus energization P80 coverage across projects.
+- [x] **T7.2** E2 bias recovery: scatter of true vs posterior bias; label confusion matrix; error vs n_obs curve; the misspecified-vendor subset.
+- [x] **T7.3** E3 decision quality: realized cost on the true future for B0/B1/B2/greedy/MILP at the same budget; mean, median, P90; bar chart.
+- [x] **T7.4** E4 Shapley: exact vs estimator; efficiency; the CI-vs-Shapley example figure.
+- [x] **T7.5** E5 EVOI: realized cost after answers under a call budget, for EVOI vs all-late vs random.
+- [x] **T7.6** E6 extraction: precision, recall, date accuracy by resolution type, link accuracy, unverified-quote rate (must be 0), review rate.
+- [x] **T7.7** E7 performance and cost: p50/p95 latency per tool; tokens and $ per doc and per pipeline run → `reports/e7/table.md` (copied into the README).
+- [x] **T7.8** E8 resilience (T4.4 harness).
+- [x] **T7.9** `ers eval all` runs everything and writes `reports/final/` for the README and deck.
 
 ---
 
 ## 11. Phase 8: Docs, README, demo assets (D5–D7) `[P]` README, `[M]` deck/video
 
-- [ ] **T8.1** README per MD §16.3, including:
+- [x] **T8.1** README per MD §16.3, including:
   - the **models, cost and latency table** (from E7);
   - the **rule-compliance checklist** (MD §2.3–2.4);
   - **assumptions and limitations**.
-- [ ] **T8.2** `docs/ARCHITECTURE.md`: the diagram from MD §5.2 and the data flow from MD §5.3.
-- [ ] **T8.3** `ers demo --seed 42`:
+- [x] **T8.2** `docs/ARCHITECTURE.md`: the diagram from MD §5.2 and the data flow from MD §5.3.
+- [x] **T8.3** `ers demo --seed 42`:
   - generate a fresh world (no cache);
   - fit S2/S3 on its history;
   - run the pipeline;
   - start the API;
   - print the URLs and the MCP connect command.
-- [ ] **T8.4** `[M]` Deck (10 slides, MD §16.2) using the eval plots from `reports/final/`.
+- [x] **T8.4** `[M]` Deck (10 slides, MD §16.2) using the eval plots from `reports/final/`.
+  - 1 Dec: draft deck made (kept outside the repo); fill in colleges; verify the slide-2 sources before presenting.
+  - 2 Dec: deck all one dark theme; colleges filled (IIT Madras); slide-2 delay cost re-sourced to STL Partners + Marsh; lead-time quotes human-checked.
 - [ ] **T8.5** `[M]` Video (≤ 5:00, MD §16.1 storyboard): record on D7 morning; keep a backup take.
 - [ ] **T8.6** Fresh-clone test on a second machine: clone → `uv sync` → `.env` → `uv run ers demo` → works within 10 minutes.
+  - 1 Dec: fresh clone on the build laptop passes (clone + `uv sync` + `ers demo --no-serve` 69 s with a warm uv cache; `npm install` 22 s, `npm run build` OK). Still to do on a second machine.
 
 ---
 
@@ -488,7 +491,7 @@ Implement in `ers/eval/` (the only place allowed `allow_truth=True`). Each eval 
 - [ ] Fresh clone → demo works (T8.6).
 - [ ] No `.env`, keys or `_truth` data from other seeds in the repo; `git grep -i "api_key"` shows only `.env.example`.
 - [ ] Every vendor name in the demo ends with `(synthetic)`; no model numbers (`ers lint-data`).
-- [ ] Every benchmark number has a URL + quote + `verified_by`, or `assumption: true`.
+- [x] Every benchmark number has a URL + quote + `verified_by`, or `assumption: true`.
 - [ ] README: setup, MCP config, models/cost/latency table, eval results, compliance checklist, assumptions.
 - [ ] Video ≤ 5:00, shows an end-to-end realistic example, hand-offs visible, the Amber/MCP moment, proof plots.
 - [ ] Deck 8–10 slides.
