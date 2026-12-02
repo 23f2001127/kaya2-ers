@@ -1,0 +1,251 @@
+# Document templates for the synthetic world (Jinja2). 50 templates.
+# Statement templates are rendered first; the rendered sentence is the truth-label quote and is inserted
+# verbatim into a wrapper, so every label quote is an exact substring of its document.
+# Slots: ref, Ref (capitalised), stage, date, cond_date, po, project, vendor, sender, pm, ...
+
+promise:            # explicit / relative / vague dates all flow through {{date}}
+  - "We are currently forecasting {{stage}} for {{ref}} on {{date}}."
+  - "Our updated schedule shows {{stage}} for {{ref}} on {{date}}."
+  - "{{Ref}} is on track for {{stage}} on {{date}}."
+  - "Please plan for {{stage}} of {{ref}} on {{date}}."
+  - "The factory has confirmed {{date}} for {{stage}} on {{ref}}."
+  - "We can commit to {{date}} for {{stage}} of {{ref}}."
+  - "Current target for {{stage}} on {{ref}} is {{date}}."
+  - "Expect {{stage}} for {{ref}} by {{date}}."
+  - "Revised date for {{stage}} on {{ref}}: {{date}}."
+  - "We now expect {{stage}} for {{ref}} on {{date}}, which changes our last update."
+
+spoken:
+  - "Yeah, for {{ref}} we're looking at {{date}} for {{stage}}."
+  - "So {{stage}} on {{ref}}, we're holding {{date}} right now."
+  - "Right now we're showing {{date}} for {{stage}} of {{ref}}."
+  - "Honestly the plant is telling me {{date}} for {{stage}} on {{ref}}."
+
+conditional:
+  - "Provided the drawings are approved by {{cond_date}}, we can hold {{date}} for {{stage}} on {{ref}}."
+  - "If we receive the signed change order by {{cond_date}}, {{stage}} for {{ref}} would be {{date}}."
+  - "Assuming no further spec changes, {{stage}} for {{ref}} stays at {{date}}."
+
+retraction:
+  - "Please disregard the date we previously gave for {{stage}} on {{ref}}; we will confirm a new date shortly."
+  - "The earlier {{stage}} date for {{ref}} no longer holds, and a revised date will follow."
+
+status:
+  SUBMITTAL_PREP:
+    - "The submittal package for {{ref}} was issued on {{date}}."
+    - "Shop drawings for {{ref}} were sent for review on {{date}}."
+  FAT:
+    - "{{Ref}} passed factory acceptance testing on {{date}}."
+    - "FAT for {{ref}} was completed on {{date}}."
+  ON_SITE:
+    - "{{Ref}} was delivered to site on {{date}}."
+    - "Delivery of {{ref}} to site was completed on {{date}}."
+
+chatter:
+  - "Attached is the updated invoice for {{po}}."
+  - "Can we move our weekly coordination call to Thursday?"
+  - "Our accounts team will process the open credit memo by {{date}}."
+  - "Please send the updated site contact list when you get a chance."
+  - "Reminder that our offices are closed on {{date}} for the holiday."
+  - "Let us know if the site needs a lift plan from our side."
+  - "We have a new project coordinator joining our team next month."
+  - "Thanks for the quick turnaround on the last RFI."
+
+question:
+  - "Can you confirm the current delivery date for {{ref}}?"
+  - "What is the latest FAT date for {{ref}}?"
+  - "Where do we stand on submittal drawings for {{ref}}?"
+
+stage_phrase:
+  SUBMITTAL_PREP: ["submittal drawings", "the submittal package", "shop drawings"]
+  FAT: ["factory acceptance testing", "the FAT", "FAT"]
+  ON_SITE: ["delivery to site", "delivery", "arrival on site"]
+
+email_wrapper:
+  - |
+    From: {{sender}} <{{sender_email}}>
+    To: {{pm}} <{{pm_email}}>
+    Date: {{date_header}}
+    Subject: {{subject}}
+
+    Hi {{pm_first}},
+
+    Here is our status update for {{project}}.
+
+    {{body}}
+
+    Best regards,
+    {{sender}}
+    {{vendor}}
+
+    {{footer}}
+  - |
+    From: {{sender}} <{{sender_email}}>
+    To: {{pm}} <{{pm_email}}>
+    Date: {{date_header}}
+    Subject: {{subject}}
+
+    Hello,
+
+    {{body}}
+
+    Thanks,
+    {{sender}} | {{vendor}}
+
+    {{footer}}
+  - |
+    From: {{sender}} <{{sender_email}}>
+    To: {{pm}} <{{pm_email}}>
+    Cc: {{cc}}
+    Date: {{date_header}}
+    Subject: {{subject}}
+
+    Good morning {{pm_first}},
+
+    Following up on open items for {{project}}:
+
+    {{body}}
+
+    Regards,
+    {{sender}}
+    {{vendor}}
+
+    {{footer}}
+  - |
+    From: {{sender}} <{{sender_email}}>
+    To: {{pm}} <{{pm_email}}>
+    Date: {{date_header}}
+    Subject: {{subject}}
+
+    Team,
+
+    {{body}}
+
+    Let me know if you need anything else.
+    {{sender}}
+
+    {{footer}}
+  - |
+    From: {{sender}} <{{sender_email}}>
+    To: {{pm}} <{{pm_email}}>
+    Date: {{date_header}}
+    Subject: {{subject}}
+
+    Hi all,
+
+    Quick update from {{vendor}} on your equipment.
+
+    {{body}}
+
+    Cheers,
+    {{sender}}
+
+    {{footer}}
+  - |
+    From: {{sender}} <{{sender_email}}>
+    To: {{pm}} <{{pm_email}}>
+    Date: {{date_header}}
+    Subject: {{subject}}
+
+    {{pm_first}},
+
+    {{body}}
+
+    {{sender}}
+    {{vendor}}
+
+    {{footer}}
+
+transcript_wrapper:
+  - |
+    CALL TRANSCRIPT
+    Project: {{project}}
+    Date: {{date_long}}
+    Participants: {{pm}}; {{sender}}, {{vendor}}
+
+    {{body}}
+
+    {{footer}}
+  - |
+    Weekly vendor call (recorded and transcribed)
+    {{project}} / {{vendor}}
+    {{date_long}}
+
+    {{body}}
+
+    {{footer}}
+  - |
+    TRANSCRIPT: expediting call
+    Date: {{date_long}}
+    Speakers: {{pm}} (owner's PM), {{sender}} ({{vendor}})
+
+    {{body}}
+
+    {{footer}}
+  - |
+    Call notes, auto-transcribed
+    Project: {{project}}
+    {{date_long}}
+
+    {{body}}
+
+    {{footer}}
+
+letter_wrapper:
+  - |
+    {{vendor}}
+    VENDOR STATUS LETTER
+
+    Date: {{date_long}}
+    To: {{project}} project team
+    Re: Equipment status update{{po_ref}}
+
+    Dear project team,
+
+    {{body}}
+
+    Sincerely,
+    {{sender}}
+    {{vendor}}
+
+    {{footer}}
+  - |
+    {{vendor}}
+    Schedule Notification
+
+    {{date_long}}
+
+    Attention: {{pm}}, {{project}}
+
+    {{body}}
+
+    Respectfully,
+    {{sender}}
+
+    {{footer}}
+  - |
+    MONTHLY PRODUCTION REPORT
+    {{vendor}}
+    Issued: {{date_long}}
+    Customer project: {{project}}
+
+    {{body}}
+
+    Prepared by {{sender}}
+
+    {{footer}}
+  - |
+    {{vendor}}
+    Delivery Schedule Letter
+
+    {{date_long}}
+    Subject: {{project}}{{po_ref}}
+
+    To whom it may concern,
+
+    {{body}}
+
+    Kind regards,
+    {{sender}}
+
+    {{footer}}
