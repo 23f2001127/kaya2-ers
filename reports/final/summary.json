@@ -1,0 +1,42 @@
+{
+  "e1": {
+    "pass": true,
+    "n_seeds": 50,
+    "headline": "Stage intervals (conformal) cover 50% / 80% / 91% at nominal 50/80/90 (uncalibrated 78% at 80); vendor promises are hit exactly 2% of the time; 80% of projects energize by ERS's P80 date."
+  },
+  "e2": {
+    "pass": true,
+    "n_seeds": 50,
+    "headline": "Vendor bias recovered with r = 0.997 (\u2265 8 obs); labels 96% correct (strict), 99% when decisive."
+  },
+  "e3": {
+    "pass": true,
+    "n_seeds": 50,
+    "headline": "On the true future ERS cuts mean realized cost from $20.76M (do nothing) and $18.24M (best heuristic) to $16.48M; P90 $59.88M vs $69.77M."
+  },
+  "e4": {
+    "pass": true,
+    "n_seeds": 20,
+    "headline": "Shapley estimator vs exact: 96% of exact values inside the 95% CI on stress networks, efficiency error 6e-16; top item by criticality \u2260 top by cost in 35% of projects."
+  },
+  "e5": {
+    "pass": true,
+    "n_seeds": 50,
+    "headline": "With 3 calls, EVOI calls lead to $16.13M mean realized cost vs $16.13M (call the latest: a tie) and $16.45M (random); no calls $16.48M."
+  },
+  "e6": {
+    "pass": true,
+    "n_seeds": 50,
+    "headline": "Extraction P 1.00 / R 1.00 / link 1.00, unverified quotes 0% (template text: an upper bound)."
+  },
+  "e7": {
+    "pass": true,
+    "n_seeds": 3,
+    "headline": "Full pipeline 7.9 s (4.9 s without Shapley), unchanged re-run 0.06 s; LLM cost $0."
+  },
+  "e8": {
+    "pass": true,
+    "n_seeds": 5,
+    "headline": "5/5 crash-and-restart replays end in the identical state; 0 duplicate actions."
+  }
+}

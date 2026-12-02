@@ -86,3 +86,18 @@ def cruciality(g: Graph, F: np.ndarray) -> dict[str, float]:
 
 def p_late_vs_roj(g: Graph, F: np.ndarray, roj_off: dict[str, float]) -> dict[str, float]:
     return {i: float(np.mean(F[:, j] > roj_off[i])) for i, j in g.item_onsite.items() if i in roj_off}
+
+
+def histogram(T_E: np.ndarray, as_of: date, target_off: float, max_bins: int = 40) -> list[dict]:
+    """Probability mass of T_E per bin of whole days (bin width ≥ 1 day; tails folded into the end bins).
+
+    Each bin: {start, end (exclusive), p, on_time (bin ends on or before the target)}."""
+    t = np.ceil(T_E.astype(np.float64))
+    lo, hi = np.floor(np.quantile(t, 0.005)), np.ceil(np.quantile(t, 0.995)) + 1
+    width = max(1.0, float(np.ceil((hi - lo) / max_bins)))
+    edges = np.arange(lo, hi + width, width)
+    counts, _ = np.histogram(np.clip(t, edges[0], edges[-1] - 1e-9), bins=edges)
+    p = counts / max(t.size, 1)
+    return [{"start": from_offset(float(a), as_of).isoformat(), "end": from_offset(float(b), as_of).isoformat(),
+             "p": float(q), "on_time": bool(b - 1 <= target_off)} for a, b, q in zip(edges[:-1], edges[1:], p,
+                                                                                    strict=True)]

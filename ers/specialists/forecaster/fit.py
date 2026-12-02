@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from ers.common.config import ROOT, get_settings
-from ers.common.io import read_csv, read_json, sha256_of, write_json
+from ers.common.io import read_csv, read_json, rel_path, sha256_of, write_json
 from ers.common.rng import make_rng
 from ers.schema import CalibrationInfo
 from ers.specialists.forecaster import conformal
@@ -187,7 +187,7 @@ def _history_dir(ref: str | Path) -> Path:
 @lru_cache(maxsize=8)
 def _fit_cached(path: str, mtime: float) -> ForecasterModel:
     f = Path(path) / ORDERS_FILE
-    return fit_orders(read_csv(f), source=f.as_posix())
+    return fit_orders(read_csv(f), source=rel_path(f))
 
 
 def fit_history(ref: str | Path, persist: bool = True) -> ForecasterModel:

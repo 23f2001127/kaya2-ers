@@ -266,3 +266,36 @@ def what_if(project: Project, beliefs: Sequence[ItemBelief], activities: Sequenc
         f"{k} {v:+g} days" for k, v in overrides.items()))]
     return make_envelope(SPECIALIST, "what_if", project.as_of, risk, conf, provs, get_settings().thresholds.simulator,
                          extra_human_reasons=reasons, seed=s.seed)
+
+
+def energization_distribution(project: Project, beliefs: Sequence[ItemBelief], activities: Sequence[Activity],
+                              settings: SimSettings | Mapping | None = None, *,
+                              committed: Sequence[Action] | None = None, max_bins: int = 40) -> dict:
+    """The simulated energization-date distribution as a histogram (same seed and samples as
+    `simulate_energization` with the same settings), for charts and the timeline. Not an MCP tool."""
+    s = SimSettings.from_any(settings)
+    run, _ = run_sim(project, beliefs, activities, s, committed, track=False)
+    return {"target": project.target_energization.isoformat(), "as_of": project.as_of.isoformat(),
+            "correlation_mode": s.correlation_mode, "n_scenarios": int(run.D.shape[0]), "seed": s.seed,
+            "p_on_time": run.summary.p_on_time,
+            "quantile_dates": {k: v.isoformat() for k, v in M.quantile_dates(run.summary, project.as_of).items()},
+            "expected_delay_cost": run.summary.expected_loss, "cvar90_delay_cost": run.summary.cvar90,
+            "bins": M.histogram(run.T_E, project.as_of, run.target_off, max_bins)}
+
+
+def stage_finish_bands(project: Project, beliefs: Sequence[ItemBelief], activities: Sequence[Activity],
+                       settings: SimSettings | Mapping | None = None, *, committed: Sequence[Action] | None = None,
+                       levels: Sequence[float] = (0.1, 0.5, 0.9)) -> dict[str, dict[str, dict[str, str]]]:
+    """Simulated finish-date quantiles of every remaining item stage: {item_id: {stage: {"p10": date, ...}}}.
+    Stages absorbed into an anchored milestone have no node and are omitted. For Gantt bands; not an MCP tool."""
+    s = SimSettings.from_any(settings)
+    run, _ = run_sim(project, beliefs, activities, s, committed, track=False)
+    out: dict[str, dict[str, dict[str, str]]] = {}
+    for j, nd in enumerate(run.graph.nodes):
+        if nd.item_id is None or nd.stage is None:
+            continue
+        qs = np.quantile(run.F[:, j], levels)
+        out.setdefault(nd.item_id, {})[nd.stage] = {
+            f"p{round(q * 100):02d}": from_offset(float(np.ceil(v)), project.as_of).isoformat()
+            for q, v in zip(levels, qs, strict=True)}
+    return out

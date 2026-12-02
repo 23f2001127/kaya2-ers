@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from ers.common.config import get_settings
-from ers.common.io import read_csv, read_json, sha256_of
+from ers.common.io import read_csv, read_json, rel_path, sha256_of
 from ers.schema import RevisionMomentum
 from ers.specialists.reliability import posterior as P
 from ers.specialists.reliability.momentum import momentum
@@ -162,7 +162,7 @@ def _fit_cached(path: str, mtime: float) -> ReliabilityModel:
     hdir = Path(path)
     rows = read_csv(hdir / PROMISE_FILE)
     cats, names, _ = _load_categories(hdir)
-    return fit_rows(rows, cats, names, source=(hdir / PROMISE_FILE).as_posix())
+    return fit_rows(rows, cats, names, source=rel_path(hdir / PROMISE_FILE))
 
 
 def fit_history(ref: str | Path) -> ReliabilityModel:

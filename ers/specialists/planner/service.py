@@ -52,7 +52,7 @@ MODEL_NAME = "ers-planner"
 MODEL_VERSION = "1.0"
 MAX_VARIANTS = 3
 VERB = {"EXPEDITE": "Expedite", "AIR_FREIGHT": "Air-freight", "ALT_SOURCE": "Re-source", "RESEQUENCE": "Resequence",
-        "TEMP_POWER": "Temporary power for"}
+        "TEMP_POWER": "Temporary power"}
 
 
 # ----------------------------------------------------------------------------------------------- helpers
@@ -114,9 +114,12 @@ def _arrival_median_gain(ev: PlanEvaluator, with_a: Sequence[Action], without_a:
 
 
 def _rationale(a: Action, days: float, gain_ci: tuple[float, float], gain: float, p_beats: float, n_oos: int) -> str:
-    target = a.item_id or (a.description or a.action_id)
+    if a.item_id or not a.description:   # project-level actions (temporary power) carry a full description
+        what = f"{VERB.get(a.kind, a.kind)} {a.item_id or a.action_id}"
+    else:
+        what = a.description
     loc = f", {a.source.locator}" if a.source.locator else ""
-    return (f"{VERB.get(a.kind, a.kind)} {target}: costs {format_money(a.cost)}, saves {days:.0f} days at the median, "
+    return (f"{what}: costs {format_money(a.cost)}, saves {days:.0f} days at the median, "
             f"cuts expected delay cost by {format_money(gain)} (95% CI {format_money(gain_ci[0])} to "
             f"{format_money(gain_ci[1])}). The plan costs less than the next-best plan in {format_pct(p_beats)} of "
             f"{n_oos:,} fresh scenarios. Source: {a.source.ref}{loc}.")
@@ -326,7 +329,8 @@ def plan_chases(project: Project, beliefs: Sequence[ItemBelief], activities: Seq
                                  prov.model(MODEL_NAME, MODEL_VERSION, seed, note=(
                                      f"EVOI over {r.n_answers} simulated answers, menu of {len(menu)} plans, "
                                      f"N={ev.n} shared scenarios"))]))
-    out.sort(key=lambda c: (-(c.evoi - call_cost), c.item_id))
+    # ties (often all ≈ $0 when no plausible answer changes the plan): ask about the biggest risk owner first
+    out.sort(key=lambda c: (-round(c.evoi - call_cost, 2), -phi.get(c.item_id, 0.0), c.item_id))
     ranked = out[:call_budget]
     widths = [c.evoi_ci95[1] - c.evoi_ci95[0] for c in ranked]
     scale = max([c.evoi for c in ranked] + [1.0])
