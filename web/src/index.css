@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Design tokens. One accent for risk (critical red); neutral data in blue; everything else in grays. */
+:root {
+  color-scheme: light;
+  --plane: #f6f6f4;
+  --surface: #ffffff;
+  --surface-2: #f1f1ef;
+  --ink: #191919;
+  --ink-2: #5c5c5c;
+  --ink-3: #8a8a8a;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.1);
+  --series-1: #257de0;
+  --series-1-wash: rgba(37, 125, 224, 0.14);
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #6a4ce2;
+  --risk: #dc3c3d;
+  --risk-wash: rgba(220, 60, 61, 0.1);
+  --good: #0a8a1f;
+  --good-text: #006c10;
+  --warn: #b77a00;
+  --focus: #257de0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plane: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #232323;
+    --ink: #efefef;
+    --ink-2: #a8a8a8;
+    --ink-3: #7c7c7c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.1);
+    --series-1: #338ced;
+    --series-1-wash: rgba(51, 140, 237, 0.2);
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #9887ef;
+    --risk: #eb6263;
+    --risk-wash: rgba(235, 98, 99, 0.14);
+    --good: #0aac23;
+    --good-text: #53c556;
+    --warn: #e0a326;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #0b0b0b;
+  --surface: #191919;
+  --surface-2: #232323;
+  --ink: #efefef;
+  --ink-2: #a8a8a8;
+  --ink-3: #7c7c7c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255, 255, 255, 0.1);
+  --series-1: #338ced;
+  --series-1-wash: rgba(51, 140, 237, 0.2);
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #9887ef;
+  --risk: #eb6263;
+  --risk-wash: rgba(235, 98, 99, 0.14);
+  --good: #0aac23;
+  --good-text: #53c556;
+  --warn: #e0a326;
+}
+
+@theme {
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--border);
+  --color-grid: var(--grid);
+  --color-accent: var(--series-1);
+  --color-risk: var(--risk);
+  --color-risk-wash: var(--risk-wash);
+  --color-good: var(--good-text);
+  --color-warn: var(--warn);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+mark.evidence {
+  background: rgba(244, 166, 0, 0.32);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+mark.evidence.active {
+  background: rgba(244, 166, 0, 0.6);
+  box-shadow: 0 0 0 2px rgba(244, 166, 0, 0.6);
+}
+
+input[type="range"] {
+  accent-color: var(--series-1);
+}

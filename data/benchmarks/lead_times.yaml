@@ -1,0 +1,128 @@
+# Public lead-time benchmarks (MD §9.4). Every number has a source + exact quote, or `assumption: true`.
+#
+# Interpretation (stated in README and DATASET.md):
+#   * `lead_time_median_weeks` = order placed → equipment on site.
+#   * A quoted range "a to b weeks" is read as roughly P10–P90 of the market: median = sqrt(a·b),
+#     p90_over_p50 = b / median. A single published average is used as the median.
+#   * `verification`: quotes were fetched from the live pages on 2026-11-30 by the build agent.
+#     A team member opened each URL and confirmed the quote on 2026-12-02 (`verified_by`), per the data rule.
+#   * These are market-level numbers. The synthetic world draws per-item truth around them;
+#     nothing in the engine reads this file except the generator and the forecaster's wide prior.
+
+version: 1
+accessed: 2026-11-30
+
+categories:
+  POWER_TRANSFORMER:
+    lead_time_median_weeks: 128
+    p90_over_p50: 1.30
+    p90_basis: assumption        # no published spread; GSUs at 144 weeks used as a sanity upper reference
+    source_url: "https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/"
+    source_quote: "power transformers averaging 128 weeks and GSUs 144 weeks in WoodMac’s second quarter 2025 survey"
+    original_source: "Wood Mackenzie Q2 2025 lead-time survey (as reported by POWER, 2 Jan 2026)"
+    verification: "auto-fetched 2026-11-30; human check 2026-12-02"
+    verified_by: Antareep
+    assumption: false
+
+  MV_SWITCHGEAR:
+    lead_time_median_weeks: 66      # sqrt(52 × 84) ≈ 66.1
+    p90_over_p50: 1.27              # 84 / 66.1
+    p90_basis: range_52_84_as_p10_p90
+    source_url: "https://www.gigaenergy.com/blog/lead-time-delays-for-data-centers"
+    source_quote: "44 weeks published average; 52 to 84+ weeks for data center class per contractor quotes"
+    original_source: "Giga Energy blog (13 Aug 2026), citing contractor quotes; 44-week average also in POWER (Q2 2025)"
+    secondary_url: "https://www.powermag.com/transformers-in-2026-shortage-scramble-or-self-inflicted-crisis/"
+    secondary_quote: "switchgear averaged 44 weeks in Q2 2025"
+    verification: "auto-fetched 2026-11-30; human check 2026-12-02"
+    verified_by: Antareep
+    assumption: false
+
+  LV_SWITCHBOARD:
+    lead_time_median_weeks: 52
+    p90_over_p50: 1.30
+    p90_basis: assumption        # page gives "past 84 weeks" only for power-circuit-breaker switchboards
+    source_url: "https://www.gigaenergy.com/blog/lead-time-delays-for-data-centers"
+    source_quote: "standard switchboards near 52 weeks"
+    original_source: "Giga Energy blog (13 Aug 2026), contractor reporting"
+    verification: "auto-fetched 2026-11-30; human check 2026-12-02"
+    verified_by: Antareep
+    assumption: false
+
+  UNIT_SUB_TRANSFORMER:
+    lead_time_median_weeks: 40
+    p90_over_p50: 1.35
+    p90_basis: assumption        # quote is "40+"; spread assumed
+    source_url: "https://www.gigaenergy.com/blog/lead-time-delays-for-data-centers"
+    source_quote: "40+ weeks per EPC quotes"
+    original_source: "Giga Energy blog (13 Aug 2026): three-phase padmount (data-center class) transformers"
+    mapping_note: "Unit-substation transformers mapped to the data-center-class three-phase transformer figure"
+    verification: "auto-fetched 2026-11-30; human check 2026-12-02"
+    verified_by: Antareep
+    assumption: false
+
+  GENERATOR:
+    lead_time_median_weeks: 60      # sqrt(52 × 70) ≈ 60.3
+    p90_over_p50: 1.16              # 70 / 60.3
+    p90_basis: range_52_70_as_p10_p90
+    source_url: "https://globalpwr.com/blog/generator-lead-times-in-2026"
+    source_quote: "1250 kW – 3250 kW Standby Diesel Generators:   52 to 70 weeks"
+    original_source: "Global Power Supply blog (11 May 2026), project data across major manufacturers"
+    verification: "auto-fetched 2026-11-30; human check 2026-12-02"
+    verified_by: Antareep
+    assumption: false
+
+  UPS:
+    lead_time_median_weeks: 56
+    p90_over_p50: 1.30
+    p90_basis: assumption
+    source_url: "https://www.linesight.com/insights/long-lead-equipment-the-real-barrier-for-data-centre-development-in-asia/"
+    source_quote: "Items such as, chillers, transformers and UPS systems often exceed a year in lead time"
+    original_source: "Linesight (16 Jul 2026), Asia market"
+    assumption: true
+    assumption_reason: "Source gives only a lower bound (> 1 year). Median 56 weeks chosen just above it; spread assumed."
+    verification: "auto-fetched 2026-11-30; human check 2026-12-02"
+    verified_by: Antareep
+
+  CHILLER:
+    lead_time_median_weeks: 56
+    p90_over_p50: 1.30
+    p90_basis: assumption
+    source_url: "https://www.linesight.com/insights/long-lead-equipment-the-real-barrier-for-data-centre-development-in-asia/"
+    source_quote: "Items such as, chillers, transformers and UPS systems often exceed a year in lead time"
+    original_source: "Linesight (16 Jul 2026), Asia market"
+    assumption: true
+    assumption_reason: "Source gives only a lower bound (> 1 year). Median 56 weeks chosen just above it; spread assumed."
+    verification: "auto-fetched 2026-11-30; human check 2026-12-02"
+    verified_by: Antareep
+
+  BUSWAY:
+    lead_time_median_weeks: 30
+    p90_over_p50: 1.35
+    p90_basis: assumption
+    source_url: null
+    source_quote: null
+    assumption: true
+    assumption_reason: "No public busway lead-time figure found (searched 2026-11-30). Set below switchboards, above commodity gear."
+
+  PDU:
+    lead_time_median_weeks: 20
+    p90_over_p50: 1.35
+    p90_basis: assumption
+    source_url: null
+    source_quote: null
+    assumption: true
+    assumption_reason: "No public figure found; not used in the default world."
+
+# Stage structure inside the total lead time (all assumptions, stated in DATASET.md).
+# Medians in days; fabrication median = total − the others.
+stage_medians_days:
+  SUBMITTAL_PREP: 21
+  SUBMITTAL_REVIEW: 14
+  FAT: {default: 4, POWER_TRANSFORMER: 7, UNIT_SUB_TRANSFORMER: 5, MV_SWITCHGEAR: 5, GENERATOR: 5, BUSWAY: 2}
+  SHIPPING: {DOMESTIC: 7, TRANSATLANTIC: 30, TRANSPACIFIC: 35}
+stage_sigma:
+  SUBMITTAL_PREP: 0.35
+  SUBMITTAL_REVIEW: 0.40
+  FAT: 0.30
+  SHIPPING: 0.25
+stage_assumption: true
