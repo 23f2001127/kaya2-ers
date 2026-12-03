@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import typer
+
+# Windows consoles (cp1252) cannot print every character in help text or a rationale; never crash on output.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(errors="replace")
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help="Energization Risk Suite")
 schema_app = typer.Typer(no_args_is_help=True, help="Shared schema utilities")
@@ -207,13 +213,8 @@ def demo(seed: int = typer.Option(42), port: int = typer.Option(8000),
          backend: str = typer.Option(None, help="S1 backend: auto | ollama | rules"),
          web: bool = typer.Option(True, help="also start the Vite dashboard if web/node_modules exists"),
          serve: bool = typer.Option(True, help="start the API after the run (--no-serve: run and exit)")) -> None:
-    """Fresh world from the seed → fit S2/S3 on its history → live pipeline run → API (+ dashboard)."""
-    import sys
-
+    """Fresh world from the seed -> fit S2/S3 on its history -> live pipeline run -> API (+ dashboard)."""
     from ers.pipeline import demo as D
-    for stream in (sys.stdout, sys.stderr):   # Windows consoles (cp1252) cannot print every character in a rationale
-        if hasattr(stream, "reconfigure"):
-            stream.reconfigure(errors="replace")
     rep = D.prepare(seed, db=db, profile=profile, weeks=weeks, backend=backend, log=typer.echo)
     typer.echo("")
     for line in rep.summary:
