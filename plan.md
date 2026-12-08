@@ -1,6 +1,6 @@
 # plan.md: Build Plan for Coding Agents
 
-**Project:** Energization Risk Suite (ERS): a Track 03 suite of six MCP specialist agents for Kaya AI's Amber.
+**Project:** FirstPower, the Energization Risk Suite (ERS): a Track 03 suite of six MCP specialist agents for Kaya AI's Amber.
 **Deadline:** Sun 6 Dec 2026 (submission). **Feature freeze:** Fri 4 Dec 23:59.
 **Source of truth:** `docs/01_MASTER_DOCUMENT.md`, cited below as **MD §x**. Plain-language companion: `docs/02_PLAIN_LANGUAGE_GUIDE.md`.
 

@@ -1,4 +1,4 @@
-# Energization Risk Suite (ERS): Master Document
+# FirstPower: Energization Risk Suite (ERS) Master Document
 
 **Kaya AI Grand Challenge, Edition 2 ("The Dawn of Superintelligence")**
 Track 03, Vertical Agents · Students division · Team: Antareep, Preeti, Muskan
@@ -1539,6 +1539,7 @@ kaya-ers/                       (repo root = D:\Hackathons\Kaya-2)
 | 1 Dec | Chase ranking breaks EVOI ties (often all ≈ $0) by Shapley cost: with no answer expected to change the plan, ask about the biggest risk owner first | E5 found the old alphabetical tie-break called about harmless items while the transformer that owned the risk went unasked |
 | 1 Dec | `ers demo --seed N` regenerates the world, fits S2/S3 in-process on its history and runs into its own store `state/demo_<N>.db` (wiped first), then serves the API and starts Vite; `--weeks K` replays K weeks for the timeline. `ers lint-data` checks the data rules mechanically ((synthetic) labels, footers, `.example` e-mail, a denylist of real manufacturer names, benchmark source or `assumption: true`; unverified sources warn) | The demo must show a live run on a fresh world (§8.4), and the data rules should fail a build, not rely on memory |
 | 1 Dec | The state store serializes every read on its shared SQLite connection (same lock as writes; eager fetch), and `init_project` re-checks inside its transaction | Under parallel dashboard requests an unlocked read could fail or return nothing; `ensure()` then re-initialized an existing project and rolled it back to its first run |
+| 8 Dec | Product name: **FirstPower**, with "Energization Risk Suite (ERS)" kept as the subtitle and as the engine name (`ers` package, CLI, `ers-*` MCP servers, eval plot labels) | Team choice; the name says what the suite protects (the day permanent power comes on) without a code-wide rename |
 
 ### 19.2 Questions for Kaya mentors (office hours)
 1. In your customers' projects, what do teams call the energization milestone (utility energization, permanent power, IST complete)? Which one drives the money?
