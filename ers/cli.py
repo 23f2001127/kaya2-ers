@@ -12,7 +12,7 @@ for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(errors="replace")
 
-app = typer.Typer(no_args_is_help=True, add_completion=False, help="Energization Risk Suite")
+app = typer.Typer(no_args_is_help=True, add_completion=False, help="FirstPower: Energization Risk Suite (ERS)")
 schema_app = typer.Typer(no_args_is_help=True, help="Shared schema utilities")
 app.add_typer(schema_app, name="schema")
 

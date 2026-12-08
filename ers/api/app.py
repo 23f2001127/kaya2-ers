@@ -50,8 +50,8 @@ class WhatIfBody(BaseModel):
 
 
 def create_app(api: ProjectAPI | None = None) -> FastAPI:
-    app = FastAPI(title="Energization Risk Suite API", version="0.1.0",
-                  description="Read models and actions for the ERS dashboard. Every body is an Envelope.")
+    app = FastAPI(title="FirstPower API (Energization Risk Suite)", version="0.1.0",
+                  description="Read models and actions for the FirstPower dashboard. Every body is an Envelope.")
     origins = os.environ.get("ERS_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
     app.state.api = api

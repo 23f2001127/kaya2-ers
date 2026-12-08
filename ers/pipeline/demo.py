@@ -61,7 +61,7 @@ def prepare(seed: int, db: Path | None = None, profile: str = "full", weeks: int
         return out
 
     rep = DemoReport(f"proj_{seed}", PRJ.generated_dir() / f"proj_{seed}", db)
-    log(f"ERS demo, seed {seed} (synthetic data)")
+    log(f"FirstPower demo, seed {seed} (synthetic data)")
     step(f"generate world {rep.project_id} (fresh, no cache)", lambda: generate_world(seed, PRJ.generated_dir()))
     step("fit S2 lead-time model on its history", lambda: fit_s2(rep.world))
     step("fit S3 vendor reliability on its history", lambda: fit_s3(rep.world))

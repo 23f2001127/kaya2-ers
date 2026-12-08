@@ -1,4 +1,4 @@
-# ERS architecture
+# FirstPower architecture
 
 One Python core, many front doors. Every specialist is a package of plain functions (`input model → Envelope`).
 The MCP servers, the FastAPI backend, the pipeline, the replayer and the evaluations all call those same functions;

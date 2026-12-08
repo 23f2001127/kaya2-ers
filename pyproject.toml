@@ -1,7 +1,7 @@
 [project]
 name = "ers"
 version = "0.1.0"
-description = "Energization Risk Suite: specialist MCP agents for data-center long-lead procurement risk"
+description = "FirstPower (Energization Risk Suite): specialist MCP agents for data-center long-lead procurement risk"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
