@@ -177,11 +177,13 @@ def plots(s: dict, res: dict[int, dict]) -> list[str]:
     plt.close(fig)
 
     ce = s["counterexample"]
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.8))
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 3.1), layout="constrained")
     axes[0].bar(["A", "B"], [ce["criticality"]["A"] * 100, ce["criticality"]["B"] * 100], color="#257de0", width=0.5)
     axes[0].set_title("On the critical path (%)")
     axes[1].bar(["A", "B"], [ce["shapley"]["A"] / 1e6, ce["shapley"]["B"] / 1e6], color="#dc3c3d", width=0.5)
     axes[1].set_title("Share of expected delay cost ($M)")
+    for ax in axes:
+        ax.grid(axis="x", visible=False)
     fig.suptitle("Criticality is not cost", fontsize=11, fontweight="semibold")
     fig.savefig(d / "criticality_vs_shapley.png")
     plt.close(fig)
