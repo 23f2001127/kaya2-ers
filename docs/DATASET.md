@@ -1,7 +1,7 @@
 # Dataset: how the synthetic worlds are built
 
 Kaya's rules forbid confidential client data, and no public dataset of vendor promise histories exists.
-ERS therefore runs on **synthetic project worlds** produced by a seeded generator (`uv run ers generate --seed S`).
+FirstPower therefore runs on **synthetic project worlds** produced by a seeded generator (`uv run ers generate --seed S`).
 Each world has a *visible* part (what a project team would have) and a *hidden truth* (`_truth/`) that only the
 evaluation harness may read. Market-level numbers come from cited public sources (`data/benchmarks/lead_times.yaml`).
 
