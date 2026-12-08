@@ -1,4 +1,4 @@
-"""MCP plumbing shared by every ERS server (T5.1).
+"""MCP plumbing shared by every FirstPower (ERS) server (T5.1).
 
 Uses the official MCP Python SDK (`mcp` 2.x: `MCPServer`, formerly FastMCP). Every tool:
   * takes schema-typed arguments (inline objects, so it works without our database);
@@ -30,7 +30,7 @@ AGENT_NOTE = ("Output is an Envelope: `result` plus `confidence` (0-1, computed 
               "model runs) and `warnings`. If `needs_human` is true, ask a person before acting on the result, and "
               "cite `provenance` when you report numbers.")
 
-INSTRUCTIONS = ("Energization Risk Suite (ERS): specialist tools for long-lead equipment risk on data-center "
+INSTRUCTIONS = ("FirstPower, the Energization Risk Suite (ERS): specialist tools for long-lead equipment risk on data-center "
                 "projects. Every tool returns an Envelope with confidence, needs_human and provenance. Respect "
                 "needs_human (ask a person) and cite provenance. Spending actions always need human approval "
                 "through approve_action; never claim an action is approved unless approve_action returned it.")

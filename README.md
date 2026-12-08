@@ -1,6 +1,8 @@
-# Energization Risk Suite (ERS)
+# FirstPower
 
-**Kaya already hears every vendor promise. ERS tells Amber which promises to believe, what each risk costs, and what
+*Energization Risk Suite (ERS)*
+
+**Kaya already hears every vendor promise. FirstPower tells Amber which promises to believe, what each risk costs, and what
 to do next.**
 
 Six specialist agents, each its own MCP server, for the long-lead power and cooling equipment that decides when a
@@ -10,7 +12,10 @@ and recommend which recovery actions to buy and which vendor to call today. Ever
 
 Track 03 (Vertical Agents), Kaya AI Grand Challenge Edition 2, Student division. All project data is synthetic.
 
-![ERS dashboard: energization distribution for a synthetic campus](docs/img/dashboard.png)
+FirstPower is the product name; its engine is the Energization Risk Suite (ERS), which is why the Python package,
+the command line (`ers`) and the MCP servers (`ers-*`) carry that name.
+
+![FirstPower dashboard: energization distribution for a synthetic campus](docs/img/dashboard.png)
 
 <sub>`uv run ers demo --seed 42 --weeks 3`: three weeks of vendor events after the first run. More pages:
 [risk owners](docs/img/risk-owners.png) · [recovery plan](docs/img/recovery.png) · [chase list](docs/img/chases.png) ·
@@ -47,7 +52,7 @@ uv run ers demo --seed 42
 On a laptop (Windows, 7 GB RAM) steps 1–3 take about 25 seconds:
 
 ```text
-ERS demo, seed 42 (synthetic data)
+FirstPower demo, seed 42 (synthetic data)
   generate world proj_42 (fresh, no cache)        5.0 s
   fit S2 lead-time model on its history           3.5 s
   fit S3 vendor reliability on its history        1.2 s
@@ -226,7 +231,7 @@ What the passes do not show:
 
 **Track 03**
 
-| Rule | How ERS complies | Where |
+| Rule | How FirstPower complies | Where |
 |---|---|---|
 | A suite of specialists procurement teams would use | Six specialists from award to energization; the output is an action list (whom to call today, what to approve, what it costs) | [specialists](#the-six-specialists) |
 | Specialists work together, each output feeding the next | S1 → S3 → S2 → S4 → S5/S6 through one shared format; `run_pipeline` | `ers/pipeline/run.py` |
