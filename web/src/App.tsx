@@ -32,8 +32,8 @@ function Shell() {
     <div className="flex h-full">
       <nav aria-label="Pages" className="flex w-60 shrink-0 flex-col border-r border-line bg-surface">
         <div className="px-5 pb-4 pt-5">
-          <div className="text-[15px] font-semibold leading-tight">Energization Risk Suite</div>
-          <div className="text-xs text-ink-3">long-lead equipment risk</div>
+          <div className="text-[15px] font-semibold leading-tight">FirstPower</div>
+          <div className="text-xs text-ink-3">Energization Risk Suite</div>
         </div>
         <ul className="flex-1 space-y-0.5 px-3">
           {NAV.map(([path, n, label]) => (
